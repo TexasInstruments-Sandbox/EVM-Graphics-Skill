@@ -10,25 +10,27 @@ Copy [the evm-graphics folder](skills/evm-graphics) into the skills directory yo
 
 ## Boot-mode DIP switch instructions
 
-Generate guide-style switch diagrams and ON/OFF checklists with the bank sizes, markings and orientations of the selected board revision.
+Generate editable SVG diagrams and Markdown ON/OFF checklists. Each diagram preserves the board revision’s bank sizes, switch order, package orientation and printed `ON` markings.
 
-![SK-AM62 Rev E2 microSD boot and No Boot switch settings](examples/sk-am62-e2-boot-modes.svg)
+On the TMDS62LEVM, microSD is the primary boot device. **SW3.1 OFF, SW2.4 ON and SW2.3 ON** encode `011`, which tells the boot ROM to try UART if microSD boot fails. [TI boot selection tables](https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=12)
 
-Run this from the repository root with Python 3.11 or later to generate the SK-AM62 Rev E2 microSD and No Boot examples.
+| Full switch reference | Primary and backup switches |
+| --- | --- |
+| ![All 16 TMDS62LEVM switches and their functions](examples/tmds62levm-microsd-boot.svg) | ![Only SW2.3 and SW2.4 highlighted toward ON](examples/tmds62levm-add-uart-backup.svg) |
+| Shows what each switch does and how to set it. | From [TI’s microSD preset with backup disabled](https://software-dl.ti.com/zephyr-sdk/esd/AM62L/01_00_00_02/exports/ti-zephyr/am62l/getting_started/am62l/board_setup.html#sd-card-boot-mode), power off and turn **SW2.3 and SW2.4 ON**. Gray switches stay in place. |
+
+Run from the repository root with Python 3.11 or later. The first command renders the full reference and [all seven primary/backup selector positions](examples/tmds62levm-microsd-selectors.svg). The second shows only the selector positions that change from the named preset.
 
 ```sh
 skill=skills/evm-graphics
-python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/sk-am62-e2/boot-switches.json" --output rendered/boot-switches --sheet
-```
-
-The TMDS62LEVM example has a [full switch reference](examples/tmds62levm-microsd-boot.svg) and a [primary/backup selector view](examples/tmds62levm-microsd-selectors.svg). To add UART backup to the SDK’s microSD preset, turn ON SW2.3 and SW2.4. [Switch changes from the SDK preset](examples/tmds62levm-add-uart-backup.svg)
-
-```sh
-python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/tmds62levm/boot-switches.json" \
+board="$skill/assets/tmds62levm/boot-switches.json"
+python3 "$skill/scripts/render_boot_switches.py" "$board" \
   --output rendered/boot-switches --only microsd-uart
+python3 "$skill/scripts/render_boot_switches.py" "$board" \
+  --output rendered/boot-switches --only microsd-uart --view selectors --from-mode microsd-no-backup
 ```
 
-See the [boot-mode workflow](skills/evm-graphics/references/boot-switches.md) for sources, board views and how to define another layout.
+Use `--sheet` to stack presets in one diagram, as in the [SK-AM62 Rev E2 microSD and No Boot example](examples/sk-am62-e2-boot-modes.svg). The [boot-mode workflow](skills/evm-graphics/references/boot-switches.md) covers source verification and adding a board layout.
 
 ## Real TMDS62LEVM examples
 
