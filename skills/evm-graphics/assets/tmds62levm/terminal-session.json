@@ -1,0 +1,65 @@
+{
+  "panels": [
+    {
+      "title": "Linux · A53 core 0 · ttyS0 (simulated)",
+      "lines": [
+        {
+          "prompt": "root@am62lxx-evm:~# ",
+          "command": "uname -srm"
+        },
+        {
+          "output": "Linux 6.18.38-ti aarch64"
+        },
+        {
+          "prompt": "root@am62lxx-evm:~# ",
+          "command": "nproc"
+        },
+        {
+          "output": "1"
+        },
+        {
+          "prompt": "root@am62lxx-evm:~# ",
+          "command": "dmesg | grep psci"
+        },
+        {
+          "output": "[    0.000000] psci: probing for conduit method from DT."
+        },
+        {
+          "output": "[    0.000000] psci: PSCIv1.1 detected in firmware."
+        },
+        {
+          "output": "[    0.000000] psci: Using standard PSCI v0.2 function IDs"
+        },
+        {
+          "output": "[    0.000000] psci: Trusted OS migration not required"
+        }
+      ]
+    },
+    {
+      "title": "Zephyr · A53 core 1 · console ring (simulated)",
+      "lines": [
+        {
+          "output": "*** Booting Zephyr OS build v4.4.0 ***"
+        },
+        {
+          "output": "Hello World! am62l_evm/am62l3/a53"
+        },
+        {
+          "output": "[00:00:00.012,000] <inf> amp: console ring @ 0xeffff000"
+        },
+        {
+          "output": "[00:00:01.000,000] <inf> amp: heartbeat 1"
+        },
+        {
+          "output": "[00:00:02.000,000] <inf> amp: heartbeat 2"
+        },
+        {
+          "output": "[00:00:03.000,000] <inf> amp: heartbeat 3"
+        },
+        {
+          "output": "[00:00:03.250,000] <inf> amp: echo 56 B rtt 4.6 us"
+        }
+      ]
+    }
+  ]
+}

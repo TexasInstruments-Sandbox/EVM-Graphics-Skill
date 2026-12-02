@@ -1,12 +1,27 @@
 # EVM Graphics Skill
 
-Create hardware setup GIFs and boot-mode DIP switch instructions that match a real evaluation board. Setup animations use a verified overhead photograph, editable SVG motion and sampled LED states.
+Create hardware setup GIFs, boot-mode DIP switch instructions and terminal screens for evaluation-board guides. Render pasted commands or console logs as a still or a typing animation.
 
 ## Use the skill
 
 Copy [the evm-graphics folder](skills/evm-graphics) into the skills directory your AI agent reads, or give it the path to [SKILL.md](skills/evm-graphics/SKILL.md). Keep the scripts and assets alongside the instructions. An agent can use the included TMDS62LEVM project as a starting point for another board.
 
 > Use the evm-graphics skill to make a USB serial setup GIF for my EVM. Match the connector designators to this revision’s schematic. Show the powered USB-C plug seating and the expected indicator lights. Deliver the editable scene, GIF and final poster.
+
+## Terminal screens
+
+Paste a transcript into a text file, including its prompts and output. This command creates an editable SVG with Python 3.11 or later and the standard library.
+
+```sh
+python3 skills/evm-graphics/scripts/render_terminal.py transcript.txt \
+  --title 'Serial console' --output rendered/console.svg
+```
+
+Add `--animate --cursor blink` for typed commands, or use `--format commands` if you have only command lines. For paired consoles, supply a title and rows for each pane. [Input formats and options](skills/evm-graphics/references/terminal.md)
+
+![Simulated TMDS62LEVM Linux serial console and Zephyr log side by side](examples/tmds62levm-terminal.svg)
+
+[Play the typing animation](examples/tmds62levm-terminal-typing.gif) · [Animated SVG](examples/tmds62levm-terminal-typing.svg) · [Editable session](skills/evm-graphics/assets/tmds62levm/terminal-session.json)
 
 ## Boot-mode DIP switch instructions
 
