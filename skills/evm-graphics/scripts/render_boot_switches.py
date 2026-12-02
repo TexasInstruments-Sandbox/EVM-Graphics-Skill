@@ -11,10 +11,16 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 
-PACKAGE_HEIGHT = 156
+GUIDE_FACE_HEIGHT = 202
 POSITION_PITCH = 40
 PACKAGE_PADDING = 32
-TRAVEL_HEIGHT = 72
+PACKAGE_SHADOW_MARGIN = 12
+PACKAGE_MARK_SIZE = 25
+TRACK_CENTER_Y = 5
+TRACK_WIDTH = 24
+TRAVEL_HEIGHT = 112
+TAB_HEIGHT = 34
+TAB_TRAVEL = 24
 MARK_SIZE = 20
 REFDES_SIZE = 20
 MARGIN = 24
@@ -69,9 +75,12 @@ def check_markings(marks, path, *, empty_ok=False):
 
 def check_bank(bank, path):
     check_object(bank, path, ("id", "x", "y", "rotation", "positions", "on_edge", "markings"),
-                 ("number_edge", "refdes", "silkscreen", "bits"))
+                 ("number_edge", "refdes", "silkscreen", "bits", "height"))
     check_text(bank["id"], f"{path}.id")
     check_pose(bank, path)
+    height = package_height(bank)
+    require(type(height) in (int, float) and 0 < height <= 1_000_000,
+            f"{path}.height must be a positive finite drawing height")
     check_list(bank["positions"], f"{path}.positions")
     for index, position in enumerate(bank["positions"]):
         check_text(position, f"{path}.positions[{index}]")
@@ -89,7 +98,7 @@ def check_bank(bank, path):
     on_marks = [mark for mark in bank["markings"] if mark["text"] == "ON"]
     require(len(on_marks) == 1, f"{path}.markings must contain exactly one explicit ON label")
     require(
-        on_marks[0]["y"] * edge_sign(bank["on_edge"]) >= TRAVEL_HEIGHT / 2,
+        on_marks[0]["y"] * edge_sign(bank["on_edge"]) >= (36 / 156) * height,
         f"{path} ON marking must be on its on_edge side of the switch tracks",
     )
 
@@ -105,8 +114,31 @@ def check_bank(bank, path):
                 check_text(bit, f"{path}.bits.{position}")
 
 
+def check_fields(fields, path, banks):
+    check_object(fields, path, (), banks.keys())
+    for bank_id, entries in fields.items():
+        printed_positions = banks[bank_id]
+        field_path = f"{path}.{bank_id}"
+        check_list(entries, field_path)
+        used = set()
+        for index, field in enumerate(entries):
+            entry_path = f"{field_path}[{index}]"
+            check_object(field, entry_path, ("positions", "label", "value"))
+            check_text(field["label"], f"{entry_path}.label")
+            check_text(field["value"], f"{entry_path}.value")
+            check_list(field["positions"], f"{entry_path}.positions")
+            indices = []
+            for position in field["positions"]:
+                require(position in printed_positions, f"{entry_path}: unknown position {position!r}")
+                require(position not in used, f"{entry_path}: repeated position {position!r}")
+                used.add(position)
+                indices.append(printed_positions.index(position))
+            require(max(indices) - min(indices) + 1 == len(indices),
+                    f"{entry_path}.positions must form a contiguous group on the package")
+
+
 def check_mode(mode, path, banks):
-    check_object(mode, path, ("id", "title", "settings"), ("notes",))
+    check_object(mode, path, ("id", "title", "settings"), ("notes", "fields"))
     check_text(mode["id"], f"{path}.id")
     check_text(mode["title"], f"{path}.title")
     require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", mode["id"]),
@@ -119,6 +151,8 @@ def check_mode(mode, path, banks):
         for position, state in states.items():
             require(state in ("ON", "OFF"),
                     f"{path}.settings.{bank_id}.{position} must be ON or OFF")
+    if "fields" in mode:
+        check_fields(mode["fields"], f"{path}.fields", banks)
     if "notes" in mode:
         check_list(mode["notes"], f"{path}.notes", empty_ok=True)
         for index, note in enumerate(mode["notes"]):
@@ -176,6 +210,14 @@ def package_width(bank):
     return POSITION_PITCH * len(bank["positions"]) + PACKAGE_PADDING
 
 
+def package_height(bank):
+    return bank.get("height", 156)  # Height used by existing measured board layouts.
+
+
+def position_x(bank, index):
+    return POSITION_PITCH * (index - (len(bank["positions"]) - 1) / 2) - 10
+
+
 def number(value):
     return f"{value:.4f}".rstrip("0").rstrip(".") if value else "0"
 
@@ -205,18 +247,116 @@ def refdes_pose(bank):
     if any(mark["text"] == bank["id"] for mark in markings):
         return None
     corners = (world_point(bank, *point)
-               for point in rectangle_corners(package_width(bank), PACKAGE_HEIGHT))
+               for point in rectangle_corners(package_width(bank), package_height(bank)))
     top = min(y for _, y in corners)
     return {"x": bank["x"], "y": top - 25, "callout": True}
 
 
-def diagram_bounds(banks):
+def contiguous_bit_label(bank, positions):
+    mapping = bank.get("bits", {})
+    bits = [mapping.get(position) for position in positions]
+    if not all(type(bit) is int for bit in bits):
+        return None
+    first, last = bits[0], bits[-1]
+    step = 1 if last >= first else -1
+    if any(bit != first + index * step for index, bit in enumerate(bits)):
+        return None
+    return str(first) if first == last else f"{first}:{last}"
+
+
+def bit_field_layout(bank, mode):
+    entries = mode.get("fields", {}).get(bank["id"], [])
+    if not entries:
+        return
+
+    positions = bank["positions"]
+    half_height = package_height(bank) / 2
+    first = position_x(bank, 0)
+    last = position_x(bank, len(positions) - 1)
+    bit_range = contiguous_bit_label(bank, positions)
+    heading = bank["id"]
+    if bit_range:
+        name = "bit" if len(positions) == 1 else "bits"
+        heading += f" · Bootmode {name} {bit_range}"
+    refdes = refdes_pose(bank)
+    top_padding = 42 if refdes and refdes.get("callout") else 9
+    top = -half_height - top_padding
+    yield first - 15, last + 15, top, -1, [(heading, top - 24, 15, "bold")]
+
+    spans = []
+    for field in entries:
+        indices = [positions.index(position) for position in field["positions"]]
+        spans.append((min(indices), max(indices), field))
+    spans.sort(key=lambda span: span[0])
+    centers = [(position_x(bank, start) + position_x(bank, end)) / 2 for start, end, _ in spans]
+    multi_centers = [center for center, (start, end, _) in zip(centers, spans) if start != end]
+    size = 13
+    bottom = half_height + 9
+    captions = []
+    occupied = []
+    for center, (start, end, field) in zip(centers, spans):
+        single = start == end
+        gaps = [abs(center - other) for other in multi_centers if center != other]
+        width = 95 if single else min([max(95, package_width(bank)), *gaps]) - 6
+        characters = max(4, math.floor(width / (size * 0.46)))
+        field_bits = contiguous_bit_label(bank, positions[start:end + 1])
+        value = f"[{field_bits}] {field['value']}" if field_bits else field["value"]
+        lines = [(line, weight) for content, weight in ((field["label"], "bold"), (value, "normal"))
+                 for line in textwrap.wrap(content, characters, break_on_hyphens=False)]
+        text_width = max(len(line) * size * 0.53 for line, _ in lines)
+        captions.append((start, end, center, lines, text_width))
+        if not single:
+            occupied.append((0, center, text_width))
+
+    row_height = 15 * max(len(lines) for _, _, _, lines, _ in captions) + 4
+    for start, end, center, lines, width in captions:
+        row = 0
+        if start == end:
+            while any(row == other_row and abs(center - other) < (width + other_width) / 2 + 6
+                      for other_row, other, other_width in occupied):
+                row += 1
+            occupied.append((row, center, width))
+        placed = [(line, bottom + 24 + row * row_height + index * 15, size, weight)
+                  for index, (line, weight) in enumerate(lines)]
+        yield position_x(bank, start) - 15, position_x(bank, end) + 15, bottom, 1, placed
+
+
+def draw_bit_fields(parent, banks, mode):
+    for bank in banks:
+        layout = list(bit_field_layout(bank, mode))
+        if not layout:
+            continue
+        transform = f"translate({number(bank['x'])} {number(bank['y'])}) {rotation(bank['rotation'])}"
+        group = svg_element(parent, "g", data_fields=bank["id"], transform=transform)
+        for left, right, y, direction, lines in layout:
+            center = (left + right) / 2
+            if direction > 0 and right - left < POSITION_PITCH:
+                leader_end = lines[0][1] - 10
+                svg_element(group, "line", x1=center, y1=y, x2=center, y2=leader_end,
+                            stroke="#000", stroke_width=1.2)
+                svg_element(group, "polygon",
+                            points=f"{center},{y} {center - 3},{y + 6} {center + 3},{y + 6}",
+                            fill="#000")
+            else:
+                level = y + 6 * direction
+                tip = y + 12 * direction
+                points = [(left, y), (left + 4, level), (center - 4, level), (center, tip),
+                          (center + 4, level), (right - 4, level), (right, y)]
+                coordinates = " ".join(f"{number(x)},{number(ordinate)}" for x, ordinate in points)
+                svg_element(group, "polyline", points=coordinates, fill="none", stroke="#000",
+                            stroke_width=1.5, stroke_linejoin="round", stroke_linecap="round")
+            for line, line_y, size, weight in lines:
+                svg_text(group, line, center, line_y, size, weight, text_anchor="middle")
+
+
+def diagram_bounds(banks, mode=None):
     points = []
     for bank in banks:
-        body = rectangle_corners(package_width(bank) + 4, PACKAGE_HEIGHT + 4)
+        body = rectangle_corners(package_width(bank) + 2 * PACKAGE_SHADOW_MARGIN,
+                                 package_height(bank) + 2 * PACKAGE_SHADOW_MARGIN)
         points.extend(world_point(bank, *point) for point in body)
         for mark in bank["markings"]:
-            corners = text_corners(mark["text"], MARK_SIZE)
+            corners = text_corners(mark["text"], PACKAGE_MARK_SIZE)
             points.extend(world_point(bank, *world_point(mark, *point)) for point in corners)
         for mark in bank.get("silkscreen", []):
             corners = text_corners(mark["text"], MARK_SIZE)
@@ -225,6 +365,13 @@ def diagram_bounds(banks):
         if refdes:
             corners = text_corners(bank["id"], REFDES_SIZE)
             points.extend(world_point(refdes, *point) for point in corners)
+        for left, right, y, direction, lines in bit_field_layout(bank, mode or {}):
+            for x in (left - 1, right + 1):
+                points.extend(world_point(bank, x, level) for level in (y, y + 13 * direction))
+            center = (left + right) / 2
+            for line, line_y, size, _ in lines:
+                corners = rectangle_corners(len(line) * size * 0.8, size * 1.5)
+                points.extend(world_point(bank, x + center, y + line_y) for x, y in corners)
     xs, ys = zip(*points)
     return min(xs), min(ys), max(xs), max(ys)
 
@@ -240,38 +387,86 @@ def svg_text(parent, value, x, y, size, weight="normal", **attributes):
                 dominant_baseline="central", **attributes).text = value
 
 
+def draw_definitions(root):
+    defs = svg_element(root, "defs")
+    shadows = (
+        ("package-shadow", 4, 4, 2.5, 0.45),
+        ("tab-shadow", 1.4, 2, 1.4, 0.45),
+    )
+    for name, dx, dy, blur, opacity in shadows:
+        shadow = svg_element(defs, "filter", id=name, x="-30%", y="-30%",
+                             width="160%", height="160%")
+        svg_element(shadow, "feDropShadow", dx=dx, dy=dy, stdDeviation=blur,
+                    flood_color="#000", flood_opacity=opacity)
+
+    well = svg_element(defs, "linearGradient", id="well-red")
+    for offset, color in (("0%", "#870000"), ("22%", "#da0500"), ("55%", "#ea0900"),
+                          ("83%", "#d40600"), ("100%", "#830000")):
+        svg_element(well, "stop", offset=offset, stop_color=color)
+
+    recess = svg_element(defs, "linearGradient", id="well-recess", x2="0%", y2="100%")
+    for offset, opacity in (("0%", 0.45), ("10%", 0), ("90%", 0), ("100%", 0.55)):
+        svg_element(recess, "stop", offset=offset, stop_color="#400000", stop_opacity=opacity)
+
+    bevel = svg_element(defs, "linearGradient", id="corner-bevel", x2="100%", y2="100%")
+    for offset, color in (("0%", "#d5d5d5"), ("50%", "#b8b8b8"), ("100%", "#777")):
+        svg_element(bevel, "stop", offset=offset, stop_color=color)
+
+
 def draw_bank(parent, bank, states):
     width = package_width(bank)
     group = svg_element(parent, "g", data_bank=bank["id"],
                         transform=f"translate({number(bank['x'])} {number(bank['y'])}) "
-                                  f"{rotation(bank['rotation'])}")
+                                  f"{rotation(bank['rotation'])}", fill="#000")
     ET.SubElement(group, "title").text = bank["id"]
-    svg_element(group, "rect", x=-width / 2, y=-PACKAGE_HEIGHT / 2, width=width,
-                height=PACKAGE_HEIGHT, rx=5, fill="#e4e7eb", stroke="#182332",
-                stroke_width=2.5)
+    left, right = -width / 2, width / 2
+    height = package_height(bank)
+    scale_y = height / GUIDE_FACE_HEIGHT
+    top, bottom = -height / 2, height / 2
+    svg_element(group, "rect", x=left, y=top, width=width, height=height,
+                fill="#aaa", filter="url(#package-shadow)")
+    upper = min(39, width / 3)
+    lower = min(30, width / 3)
+    svg_element(group, "path", d=f"M{right - upper} {top} H{right} V{top + upper} Z",
+                fill="url(#corner-bevel)")
+    svg_element(group, "path", d=f"M{left} {bottom - lower} V{bottom} H{left + lower} Z",
+                fill="url(#corner-bevel)")
+    svg_element(group, "line", x1=right - upper, y1=top, x2=right, y2=top + upper,
+                stroke="#000", stroke_width=2.8)
+    svg_element(group, "line", x1=left, y1=bottom - lower, x2=left + lower, y2=bottom,
+                stroke="#000", stroke_width=2.8)
+    svg_element(group, "rect", x=left, y=top, width=width, height=height,
+                fill="none", stroke="#000", stroke_width=4)
 
     on_direction = edge_sign(bank["on_edge"])
     default_number_edge = "bottom" if bank["on_edge"] == "top" else "top"
-    number_y = edge_sign(bank.get("number_edge", default_number_edge)) * 57
+    number_y = edge_sign(bank.get("number_edge", default_number_edge)) * 80 * scale_y
+    track_top = (TRACK_CENTER_Y - TRAVEL_HEIGHT / 2) * scale_y
     for index, label in enumerate(bank["positions"]):
         state = states[label]
-        x = POSITION_PITCH * (index - (len(bank["positions"]) - 1) / 2)
+        x = position_x(bank, index)
         position = svg_element(group, "g", data_position=label, data_state=state)
         ET.SubElement(position, "title").text = f"{bank['id']}, position {label}, {state}"
-        svg_element(position, "rect", x=x - 13, y=-TRAVEL_HEIGHT / 2, width=26,
-                    height=TRAVEL_HEIGHT, rx=3, fill="#ab200f", stroke="#182332",
-                    stroke_width=2)
-        svg_element(position, "line", x1=x - 11, x2=x + 11, y1=0, y2=0,
-                    stroke="#fff", stroke_dasharray="2 2")
+        track = {"x": x - TRACK_WIDTH / 2, "y": track_top, "width": TRACK_WIDTH,
+                 "height": TRAVEL_HEIGHT * scale_y}
+        svg_element(position, "rect", **track, fill="url(#well-red)")
+        svg_element(position, "rect", **track, fill="url(#well-recess)", stroke="#000",
+                    stroke_width=2.8)
         travel = on_direction * (1 if state == "ON" else -1)
-        tab_y = travel * 18
-        svg_element(position, "rect", x=x - 11, y=tab_y - 12, width=22, height=24, rx=2,
-                    fill="#fff", stroke="#182332", stroke_width=2)
-        size = min(19, 44 / len(label))
+        tab_y = (TRACK_CENTER_Y + travel * TAB_TRAVEL - TAB_HEIGHT / 2) * scale_y
+        svg_element(position, "rect", x=x - TRACK_WIDTH / 2, y=tab_y, width=TRACK_WIDTH,
+                    height=TAB_HEIGHT * scale_y, fill="#fff", stroke="#000", stroke_width=3,
+                    filter="url(#tab-shadow)")
+        size = min(25, 25 * scale_y, 44 / len(label))
         svg_text(position, label, x, number_y, size, "bold", text_anchor="middle")
 
+    svg_element(group, "line", x1=position_x(bank, 0) - TRACK_WIDTH / 2,
+                x2=position_x(bank, len(bank["positions"]) - 1) + TRACK_WIDTH / 2,
+                y1=TRACK_CENTER_Y * scale_y, y2=TRACK_CENTER_Y * scale_y, stroke="#000", stroke_width=0.75,
+                stroke_dasharray="6 3")
     for mark in bank["markings"]:
-        svg_text(group, mark["text"], mark["x"], mark["y"], MARK_SIZE, "bold",
+        weight = "normal" if mark["text"] == "WE" else "bold"
+        svg_text(group, mark["text"], mark["x"], mark["y"], min(PACKAGE_MARK_SIZE, PACKAGE_MARK_SIZE * scale_y), weight,
                  text_anchor="middle",
                  transform=rotation(mark.get("rotation", 0), mark["x"], mark["y"]))
 
@@ -288,10 +483,6 @@ def draw_refdes(parent, bank):
     if not refdes:
         return
     x, y = refdes["x"], refdes["y"]
-    if refdes.get("callout"):
-        width = max(2, len(bank["id"])) * 13 + 14
-        svg_element(parent, "rect", x=x - width / 2, y=y - 15, width=width, height=30,
-                    rx=5, fill="#eef4f8", stroke="#98a9b8")
     svg_text(parent, bank["id"], x, y, REFDES_SIZE, "bold", text_anchor="middle",
              data_refdes=bank["id"], transform=rotation(refdes.get("rotation", 0), x, y))
 
@@ -301,71 +492,59 @@ def wrap(text, width, size):
     return textwrap.wrap(text, max_characters, break_long_words=False, break_on_hyphens=False)
 
 
-def bit_notes(banks):
-    for bank in banks:
-        bits = bank.get("bits", {})
-        if bits:
-            labels = [f"{position}→{bits[position]}" for position in bank["positions"]
-                      if position in bits]
-            yield f"{bank['id']} position → boot bit  " + " · ".join(labels)
-
-
 def positions_in_state(bank, states, state):
     return [label for label in bank["positions"] if states[label] == state]
 
 
-def render_svg(document, mode):
-    left, top, right, bottom = diagram_bounds(document["banks"])
+def render_svg(document, modes):
+    banks = document["banks"]
+    bounds = [diagram_bounds(banks, mode) for mode in modes]
+    left = min(box[0] for box in bounds)
+    right = max(box[2] for box in bounds)
     width = max(480, math.ceil(right - left + 2 * MARGIN))
-    title_lines = wrap(mode["title"], width, 27)
-    board_lines = wrap(f"{document['board']} · {document['revision']}", width, 17)
-    view_lines = wrap(document["view"], width, 15)
-    notes = [*bit_notes(document["banks"]), *mode.get("notes", [])]
-    footer = [line for note in notes for line in wrap(note, width, 15)]
-    diagram_top = MARGIN + 34 * len(title_lines) + 22 * (len(board_lines) + len(view_lines)) + 8
-    diagram_bottom = diagram_top + bottom - top
-    height = math.ceil(diagram_bottom + 2 * MARGIN + 23 * (1 + len(footer)))
-    root = ET.Element("svg", {"xmlns": SVG_NS, "width": str(width), "height": str(height),
-                             "viewBox": f"0 0 {width} {height}", "role": "img",
-                             "aria-labelledby": "diagram-title diagram-description"})
-    ET.SubElement(root, "title", {"id": "diagram-title"}).text = mode["title"]
-    description = [f"{document['board']}, {document['revision']}.", document["view"]]
-    for bank in document["banks"]:
-        states = mode["settings"][bank["id"]]
-        on = positions_in_state(bank, states, "ON")
-        off = positions_in_state(bank, states, "OFF")
-        description.append(
-            f"{bank['id']}. ON positions {', '.join(on) or 'none'}. "
-            f"OFF positions {', '.join(off) or 'none'}."
-        )
+    board_x = (width - (right - left)) / 2 - left
+    face_left = min(world_point(bank, x, y)[0] for bank in banks
+                    for x, y in rectangle_corners(package_width(bank), package_height(bank)))
+    heading_x = max(MARGIN, min(board_x + face_left, width / 4))
+    board_label = f"{document['board']} {document['revision']}"
+    title = " / ".join(mode["title"] for mode in modes)
+    root = ET.Element("svg", {"xmlns": SVG_NS, "width": str(width), "role": "img",
+                              "aria-labelledby": "diagram-title diagram-description"})
+    ET.SubElement(root, "title", {"id": "diagram-title"}).text = f"{board_label} — {title}"
+    description = [document["view"]]
+    for mode in modes:
+        description.append(mode["title"])
+        for bank in banks:
+            states = mode["settings"][bank["id"]]
+            on = positions_in_state(bank, states, "ON")
+            off = positions_in_state(bank, states, "OFF")
+            description.append(f"{bank['id']}. ON: {', '.join(on) or 'none'}. "
+                               f"OFF: {', '.join(off) or 'none'}.")
     ET.SubElement(root, "desc", {"id": "diagram-description"}).text = " ".join(description)
-    svg_element(root, "rect", width=width, height=height, fill="#fff")
-    content = svg_element(root, "g", font_family=FONT_FAMILY, fill="#182332")
+    draw_definitions(root)
+    background = svg_element(root, "rect", width=width, fill="#fff")
 
-    y = MARGIN + 10
-    for line in title_lines:
-        svg_text(content, line, MARGIN, y, 27, "bold")
-        y += 34
-    for line in board_lines:
-        svg_text(content, line, MARGIN, y, 17, "bold")
-        y += 22
-    for line in view_lines:
-        svg_text(content, line, MARGIN, y, 15)
-        y += 22
+    y = MARGIN
+    for mode, (_, top, _, bottom) in zip(modes, bounds):
+        panel = svg_element(root, "g", data_mode=mode["id"], font_family=FONT_FAMILY, fill="#000")
+        heading = f"{mode['title']} – {board_label}"
+        for line in wrap(heading, width - heading_x + MARGIN, 21):
+            svg_text(panel, line, heading_x, y + 9, 21, "bold", text_decoration="underline")
+            y += 26
+        y += 5
+        board = svg_element(panel, "g", transform=f"translate({number(board_x)} {number(y - top)})")
+        for bank in banks:
+            draw_bank(board, bank, mode["settings"][bank["id"]])
+        for bank in banks:
+            draw_silkscreen(board, bank)
+            draw_refdes(board, bank)
+        draw_bit_fields(board, banks, mode)
+        y += bottom - top + MARGIN
 
-    offset_x = (width - (right - left)) / 2 - left
-    board = svg_element(content, "g", transform=f"translate({number(offset_x)} {number(diagram_top - top)})")
-    for bank in document["banks"]:
-        draw_bank(board, bank, mode["settings"][bank["id"]])
-    for bank in document["banks"]:
-        draw_silkscreen(board, bank)
-        draw_refdes(board, bank)
-
-    y = diagram_bottom + MARGIN
-    svg_text(content, "Toward ON = ON    ·    Away from ON = OFF", MARGIN, y, 15, "bold")
-    for line in footer:
-        y += 23
-        svg_text(content, line, MARGIN, y, 15)
+    height = math.ceil(y)
+    root.set("height", str(height))
+    root.set("viewBox", f"0 0 {width} {height}")
+    background.set("height", str(height))
     ET.indent(root)
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
@@ -378,14 +557,12 @@ def render_markdown(document, mode):
     lines = [
         f"# {markdown_text(mode['title'])}",
         "",
-        f"{markdown_text(document['board'])} · {markdown_text(document['revision'])}",
+        f"{markdown_text(document['board'])} {markdown_text(document['revision'])} · "
+        f"{markdown_text(document['view'])}",
         "",
-        markdown_text(document["view"]),
+        *[markdown_text(note) for note in mode.get("notes", [])],
         "",
-        f"![Switch positions for {markdown_text(mode['title'])}]({mode['id']}.svg)",
-        "",
-        "Match the board view and the printed bank and position labels. Slide each actuator toward",
-        "the bank's ON mark for ON, or away from it for OFF.",
+        f"![{markdown_text(mode['title'])} switch positions]({mode['id']}.svg)",
         "",
         "| Bank | ON positions | OFF positions |",
         "| --- | --- | --- |",
@@ -396,13 +573,18 @@ def render_markdown(document, mode):
         off = ", ".join(map(markdown_text, positions_in_state(bank, states, "OFF")))
         lines.append(f"| {markdown_text(bank['id'])} | {on or 'None'} | {off or 'None'} |")
 
-    for note in [*bit_notes(document["banks"]), *mode.get("notes", [])]:
-        lines.extend(("", markdown_text(note)))
-    lines.extend(("", "## Sources", ""))
+    lines.extend(("", "<details><summary>References</summary>", ""))
+    for bank in document["banks"]:
+        bits = bank.get("bits", {})
+        if bits:
+            pairs = [f"{markdown_text(pos)}→{markdown_text(str(bits[pos]))}"
+                     for pos in bank["positions"] if pos in bits]
+            lines.extend((f"{markdown_text(bank['id'])} position → boot bit: " + ", ".join(pairs), ""))
     for source in document["sources"]:
         label = markdown_text(source["label"])
         reference = f"[{label}](<{source['url']}>)" if "url" in source else label
         lines.append(f"- {reference}")
+    lines.extend(("", "</details>"))
     return "\n".join(lines) + "\n"
 
 
@@ -411,6 +593,7 @@ def main():
     parser.add_argument("manifest", type=Path, help="JSON file with board, banks and boot modes")
     parser.add_argument("--output", required=True, type=Path, help="directory for SVG and Markdown")
     parser.add_argument("--only", metavar="MODE", help="render only the selected mode ID")
+    parser.add_argument("--sheet", action="store_true", help="also write all selected modes to boot_modes.svg")
     args = parser.parse_args()
 
     try:
@@ -418,13 +601,16 @@ def main():
         modes = [mode for mode in document["modes"] if args.only is None or mode["id"] == args.only]
         require(modes, f"unknown mode: {args.only}")
         rendered = [
-            (mode["id"], render_svg(document, mode), render_markdown(document, mode))
+            (mode["id"], render_svg(document, [mode]), render_markdown(document, mode))
             for mode in modes
         ]
+        sheet = render_svg(document, modes) if args.sheet else None
         args.output.mkdir(parents=True, exist_ok=True)
         for mode_id, svg, instructions in rendered:
             (args.output / f"{mode_id}.svg").write_text(svg, encoding="utf-8")
             (args.output / f"{mode_id}.md").write_text(instructions, encoding="utf-8")
+        if sheet is not None:
+            (args.output / "boot_modes.svg").write_text(sheet, encoding="utf-8")
     except (ValueError, OSError) as error:
         parser.exit(2, f"error: {error}\n")
 

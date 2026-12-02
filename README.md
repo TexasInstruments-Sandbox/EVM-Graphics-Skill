@@ -10,15 +10,15 @@ Copy [the evm-graphics folder](skills/evm-graphics) into the skills directory yo
 
 ## Boot-mode DIP switch instructions
 
-The skill generates an editable SVG and a written ON/OFF checklist for each mode. A board layout can include multiple banks of different sizes, reversed printed numbering, independently rotated packages and PCB designators. Use the layout and boot settings for the exact board revision.
+Generate guide-style switch diagrams and ON/OFF checklists with the bank sizes, markings and orientations of the selected board revision.
 
-![SK-AM62 Rev E2 microSD boot with Ethernet backup. SW2 positions 2 and 5 and SW1 positions 1, 2 and 7 are ON.](examples/sk-am62-e2-microsd-boot.svg)
+![SK-AM62 Rev E2 microSD boot and No Boot switch settings](examples/sk-am62-e2-boot-modes.svg)
 
 Run this from the repository root with Python 3.11 or later to generate the SK-AM62 Rev E2 microSD and No Boot examples.
 
 ```sh
 skill=skills/evm-graphics
-python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/sk-am62-e2/boot-switches.json" --output rendered/boot-switches
+python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/sk-am62-e2/boot-switches.json" --output rendered/boot-switches --sheet
 ```
 
 See the [boot-mode workflow](skills/evm-graphics/references/boot-switches.md) for sources, board views and how to define another layout.

@@ -5,7 +5,7 @@ description: Create photo-based setup GIFs and stills, LED troubleshooting illus
 
 # EVM graphics
 
-For boot-mode settings, follow the [boot-mode switch workflow](references/boot-switches.md). Deliver an editable SVG and per-position written instructions for each requested mode. Preserve the selected board view, the bank layout, the printed markings and the direction each actuator moves toward ON.
+For boot-mode settings, follow the [boot-mode switch workflow](references/boot-switches.md). Match the guide’s switch artwork and keep the printed markings in their board orientation. Use short field labels on the drawing and put operating instructions in the ON/OFF checklist.
 
 For photo-based setup and diagnostics, deliver an editable scene, a single-play GIF and a labeled final-frame PNG. If the task calls for a static detail, set its duration to zero to export only the PNG.
 

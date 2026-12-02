@@ -1,6 +1,6 @@
 {
   "board": "SK-AM62",
-  "revision": "Rev E2 (PROC114E2)",
+  "revision": "Rev E2",
   "view": "Top side · two blue pushbuttons above the DIP banks",
   "sources": [
     {
@@ -8,7 +8,7 @@
       "url": "https://www.ti.com/lit/ug/spruj40f/spruj40f.pdf#page=15"
     },
     {
-      "label": "TI SK-AM62 E2 design files, PROC114E2 schematic sheet 26 and assembly top view",
+      "label": "PROC114E2 schematic, sheet 26 and top assembly",
       "url": "https://www.ti.com/lit/zip/SPRR448"
     },
     {
@@ -30,11 +30,13 @@
       "x": 240,
       "y": 82,
       "rotation": 0,
+      "height": 202,
       "positions": ["1", "2", "3", "4", "5", "6", "7", "8"],
       "on_edge": "top",
       "markings": [
-        {"text": "ON", "x": -148, "y": -56},
-        {"text": "WE", "x": 140, "y": -56}
+        {"text": "ON", "x": -148, "y": -77},
+        {"text": "16", "x": 0, "y": -77},
+        {"text": "WE", "x": 126, "y": -77}
       ],
       "refdes": {"x": -17, "y": 64, "rotation": 180},
       "silkscreen": [{"text": "BMODE 8-15", "x": 33, "y": 91, "rotation": 90}],
@@ -45,11 +47,13 @@
       "x": 666,
       "y": 82,
       "rotation": 0,
+      "height": 202,
       "positions": ["1", "2", "3", "4", "5", "6", "7", "8"],
       "on_edge": "top",
       "markings": [
-        {"text": "ON", "x": -148, "y": -56},
-        {"text": "WE", "x": 140, "y": -56}
+        {"text": "ON", "x": -148, "y": -77},
+        {"text": "16", "x": 0, "y": -77},
+        {"text": "WE", "x": 126, "y": -77}
       ],
       "refdes": {"x": 884, "y": 18, "rotation": 180},
       "silkscreen": [{"text": "BMODE 0-7", "x": 463, "y": 87, "rotation": 90}],
@@ -59,30 +63,34 @@
   "modes": [
     {
       "id": "microsd-ethernet-backup",
-      "title": "microSD (MMC1) with Ethernet (CPSW0) backup",
+      "title": "microSD Boot (MMC1) – 25 MHz – Ethernet Backup",
       "settings": {
         "SW2": {"1": "OFF", "2": "ON", "3": "OFF", "4": "OFF", "5": "ON", "6": "OFF", "7": "OFF", "8": "OFF"},
         "SW1": {"1": "ON", "2": "ON", "3": "OFF", "4": "OFF", "5": "OFF", "6": "OFF", "7": "ON", "8": "OFF"}
       },
-      "notes": [
-        "Power off the EVM before changing the switches.",
-        "PLL reference clock 25 MHz (BOOTMODE bits 0–2).",
-        "Primary boot uses MMC/SD (bits 3–6), with MMC1 configuration on bits 7–9.",
-        "Backup boot uses Ethernet (bits 10–12), with CPSW0 selected by bit 13."
-      ]
+      "fields": {
+        "SW2": [
+          {"positions": ["1", "2"], "label": "Primary cfg", "value": "MMC1"},
+          {"positions": ["3", "4", "5"], "label": "Backup boot", "value": "Ethernet"},
+          {"positions": ["6"], "label": "Backup cfg", "value": "CPSW0"},
+          {"positions": ["7", "8"], "label": "Reserved", "value": "00"}
+        ],
+        "SW1": [
+          {"positions": ["1", "2", "3"], "label": "PLL config", "value": "25 MHz"},
+          {"positions": ["4", "5", "6", "7"], "label": "Primary boot", "value": "MMC/SD"},
+          {"positions": ["8"], "label": "Primary cfg", "value": "FS"}
+        ]
+      },
+      "notes": ["Power off before setting switches."]
     },
     {
       "id": "no-boot",
-      "title": "No Boot",
+      "title": "No Boot – 25 MHz",
       "settings": {
         "SW2": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "OFF", "5": "OFF", "6": "OFF", "7": "OFF", "8": "OFF"},
         "SW1": {"1": "ON", "2": "ON", "3": "OFF", "4": "ON", "5": "ON", "6": "ON", "7": "ON", "8": "ON"}
       },
-      "notes": [
-        "Power off the EVM before changing the switches.",
-        "PLL reference clock 25 MHz (BOOTMODE bits 0–2).",
-        "SW1 position 8 selects No Boot when ON. With the other positions as shown, OFF selects Development Boot."
-      ]
+      "notes": ["Power off before setting switches."]
     }
   ]
 }
