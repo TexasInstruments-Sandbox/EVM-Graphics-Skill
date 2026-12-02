@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="869" role="img" aria-labelledby="diagram-title diagram-description" height="351" viewBox="0 0 869 351">
+<svg xmlns="http://www.w3.org/2000/svg" width="894" role="img" data-view="full" aria-labelledby="diagram-title diagram-description" height="422" viewBox="0 0 894 422">
   <title id="diagram-title">TMDS62LEVM PROC181E1-1 — microSD Boot – UART Backup</title>
-  <desc id="diagram-description">Top side, HDMI at left and Ethernet jacks at upper right microSD Boot – UART Backup SW2. ON: 2, 3, 4. OFF: 1. SW3. ON: none. OFF: 1, 2, 3, 4. SW4. ON: 1, 2, 7. OFF: 3, 4, 5, 6, 8.</desc>
+  <desc id="diagram-description">Top side, HDMI at left and Ethernet jacks at upper right microSD Boot – UART Backup Full switch settings. If microSD boot fails, ROM tries UART. SW3.1 OFF, SW2.4 ON and SW2.3 ON set BOOTMODE[12:10] to 011. SW2. ON: 2, 3, 4. OFF: 1. SW3. ON: none. OFF: 1, 2, 3, 4. SW4. ON: 1, 2, 7. OFF: 3, 4, 5, 6, 8.</desc>
   <defs>
     <filter id="package-shadow" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="4" dy="4" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45" />
@@ -28,10 +28,12 @@
       <stop offset="100%" stop-color="#777" />
     </linearGradient>
   </defs>
-  <rect width="869" fill="#fff" height="351" />
+  <rect width="894" fill="#fff" height="422" />
   <g data-mode="microsd-uart" font-family="Arial, Helvetica, sans-serif" fill="#000">
-    <text x="36" y="33" font-size="21" font-weight="bold" dominant-baseline="central" text-decoration="underline">microSD Boot – UART Backup – TMDS62LEVM PROC181E1-1</text>
-    <g transform="translate(132 182)">
+    <text x="36.1" y="33" font-size="21" font-weight="bold" dominant-baseline="central" text-decoration="underline">microSD Boot – UART Backup – TMDS62LEVM PROC181E1-1</text>
+    <text x="36.1" y="56" font-size="15" font-weight="bold" dominant-baseline="central">Full switch settings</text>
+    <text x="36.1" y="75" font-size="14" font-weight="normal" dominant-baseline="central">If microSD boot fails, ROM tries UART. SW3.1 OFF, SW2.4 ON and SW2.3 ON set BOOTMODE[12:10] to 011.</text>
+    <g transform="translate(132.1 219)">
       <g data-bank="SW2" transform="translate(0 0) rotate(0 0 0)" fill="#000">
         <title>SW2</title>
         <rect x="-96" y="-87" width="192" height="174" fill="#aaa" filter="url(#package-shadow)" />
@@ -185,12 +187,27 @@
       <text x="221" y="-112" font-size="20" font-weight="bold" dominant-baseline="central" text-anchor="middle" data-refdes="SW3" transform="rotate(0 221 -112)">SW3</text>
       <text x="525" y="-112" font-size="20" font-weight="bold" dominant-baseline="central" text-anchor="middle" data-refdes="SW4" transform="rotate(0 525 -112)">SW4</text>
       <g data-fields="SW2" transform="translate(0 0) rotate(0 0 0)">
-        <line x1="-20" y1="96" x2="-20" y2="110" stroke="#000" stroke-width="1.2" />
+        <line x1="-60" y1="96" x2="-60" y2="110" stroke="#000" stroke-width="1.2" />
+        <polygon points="-60.0,96.0 -63.0,102.0 -57.0,102.0" fill="#000" />
+        <text x="-60" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Reserved</text>
+        <text x="-60" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[8] OFF</text>
+        <line x1="-20" y1="96" x2="-20" y2="144" stroke="#000" stroke-width="1.2" />
         <polygon points="-20.0,96.0 -23.0,102.0 -17.0,102.0" fill="#000" />
-        <text x="-20" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">SD port</text>
-        <text x="-20" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[9] MMC1</text>
+        <text x="-20" y="154" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">SD port</text>
+        <text x="-20" y="169" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[9] MMC1</text>
+        <polyline points="5,96 9,102 36,102 40,108 44,102 71,102 75,96" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="40" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">UART backup</text>
+        <text x="40" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[10:11] 11</text>
       </g>
       <g data-fields="SW3" transform="translate(221 0) rotate(0 0 0)">
+        <line x1="-60" y1="96" x2="-60" y2="110" stroke="#000" stroke-width="1.2" />
+        <polygon points="-60.0,96.0 -63.0,102.0 -57.0,102.0" fill="#000" />
+        <text x="-60" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Backup</text>
+        <text x="-60" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[12] 0</text>
+        <line x1="-20" y1="96" x2="-20" y2="144" stroke="#000" stroke-width="1.2" />
+        <polygon points="-20.0,96.0 -23.0,102.0 -17.0,102.0" fill="#000" />
+        <text x="-20" y="154" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Reserved</text>
+        <text x="-20" y="169" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[13] OFF</text>
         <polyline points="5,96 9,102 36,102 40,108 44,102 71,102 75,96" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
         <text x="40" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Pin count</text>
         <text x="40" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[14:15] Full</text>
@@ -200,8 +217,12 @@
         <text x="-100" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Clock</text>
         <text x="-100" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[0:2] 25 MHz</text>
         <polyline points="-35,96 -31,102 36,102 40,108 44,102 111,102 115,96" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-        <text x="40" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Primary boot</text>
+        <text x="40" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Primary</text>
         <text x="40" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[3:6] MMC/SD</text>
+        <line x1="140" y1="96" x2="140" y2="110" stroke="#000" stroke-width="1.2" />
+        <polygon points="140.0,96.0 137.0,102.0 143.0,102.0" fill="#000" />
+        <text x="140" y="120" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">SD format</text>
+        <text x="140" y="135" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[7] Filesystem</text>
       </g>
     </g>
   </g>

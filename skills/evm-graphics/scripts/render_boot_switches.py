@@ -122,9 +122,12 @@ def check_fields(fields, path, banks):
         used = set()
         for index, field in enumerate(entries):
             entry_path = f"{field_path}[{index}]"
-            check_object(field, entry_path, ("positions", "label", "value"))
+            check_object(field, entry_path, ("positions", "label", "value"), ("role",))
             check_text(field["label"], f"{entry_path}.label")
             check_text(field["value"], f"{entry_path}.value")
+            if "role" in field:
+                require(field["role"] in ("primary", "backup"),
+                        f"{entry_path}.role must be primary or backup")
             check_list(field["positions"], f"{entry_path}.positions")
             indices = []
             for position in field["positions"]:
@@ -137,7 +140,7 @@ def check_fields(fields, path, banks):
 
 
 def check_mode(mode, path, banks):
-    check_object(mode, path, ("id", "title", "settings"), ("notes", "fields"))
+    check_object(mode, path, ("id", "title", "settings"), ("notes", "fields", "selector_note"))
     check_text(mode["id"], f"{path}.id")
     check_text(mode["title"], f"{path}.title")
     require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", mode["id"]),
@@ -152,6 +155,8 @@ def check_mode(mode, path, banks):
                     f"{path}.settings.{bank_id}.{position} must be ON or OFF")
     if "fields" in mode:
         check_fields(mode["fields"], f"{path}.fields", banks)
+    if "selector_note" in mode:
+        check_text(mode["selector_note"], f"{path}.selector_note")
     if "notes" in mode:
         check_list(mode["notes"], f"{path}.notes", empty_ok=True)
         for index, note in enumerate(mode["notes"]):
@@ -279,22 +284,22 @@ def contiguous_bit_label(bank, positions):
 
 def bit_field_layout(bank, mode):
     entries = mode.get("fields", {}).get(bank["id"], [])
-    if not entries:
-        return
-
     positions = bank["positions"]
     half_height = package_height(bank) / 2
     first = position_x(bank, 0)
     last = position_x(bank, len(positions) - 1)
     refdes = refdes_pose(bank)
-    if not (refdes and refdes.get("callout")):
-        bit_range = contiguous_bit_label(bank, positions)
+    has_heading = entries or bank["id"] in mode.get("_selector_headings", ())
+    if has_heading and not (refdes and refdes.get("callout")):
         heading = bank["id"]
+        bit_range = contiguous_bit_label(bank, positions) if "_selector_headings" not in mode else None
         if bit_range:
             name = "bit" if len(positions) == 1 else "bits"
             heading += f" · Bootmode {name} {bit_range}"
         top = -half_height - 9
         yield first - 15, last + 15, top, -1, [(heading, top - 24, 15, "bold")]
+    if not entries:
+        return
 
     spans = []
     for field in entries:
@@ -456,20 +461,26 @@ def draw_bank(parent, bank, states):
     number_y = edge_sign(bank.get("number_edge", default_number_edge)) * 80 * scale_y
     track_top = -TRAVEL_HEIGHT * scale_y / 2
     for index, label in enumerate(bank["positions"]):
-        state = states[label]
+        state = states.get(label)
         x = position_x(bank, index)
-        position = svg_element(group, "g", data_position=label, data_state=state)
-        ET.SubElement(position, "title").text = f"{bank['id']}, position {label}, {state}"
+        position = svg_element(group, "g", data_position=label)
+        name = f"{bank['id']}, position {label}"
         track = {"x": x - TRACK_WIDTH / 2, "y": track_top, "width": TRACK_WIDTH,
                  "height": TRAVEL_HEIGHT * scale_y}
-        svg_element(position, "rect", **track, fill="url(#well-red)")
-        svg_element(position, "rect", **track, fill="url(#well-recess)", stroke="#000",
-                    stroke_width=2.8)
-        travel = on_direction * (1 if state == "ON" else -1)
-        tab_y = (travel * TAB_TRAVEL - TAB_HEIGHT / 2) * scale_y
-        svg_element(position, "rect", x=x - TRACK_WIDTH / 2, y=tab_y, width=TRACK_WIDTH,
-                    height=TAB_HEIGHT * scale_y, fill="#fff", stroke="#000", stroke_width=3,
-                    filter="url(#tab-shadow)")
+        ET.SubElement(position, "title").text = f"{name}, {state or 'position locator'}"
+        if state is None:
+            svg_element(position, "rect", **track, fill="#c3c3c3", stroke="#747474",
+                        stroke_width=2)
+        else:
+            position.set("data-state", state)
+            svg_element(position, "rect", **track, fill="url(#well-red)")
+            svg_element(position, "rect", **track, fill="url(#well-recess)", stroke="#000",
+                        stroke_width=2.8)
+            travel = on_direction * (1 if state == "ON" else -1)
+            tab_y = (travel * TAB_TRAVEL - TAB_HEIGHT / 2) * scale_y
+            svg_element(position, "rect", x=x - TRACK_WIDTH / 2, y=tab_y, width=TRACK_WIDTH,
+                        height=TAB_HEIGHT * scale_y, fill="#fff", stroke="#000", stroke_width=3,
+                        filter="url(#tab-shadow)")
         size = min(25, 25 * scale_y, 44 / len(label))
         svg_text(position, label, x, number_y, size, "bold", text_anchor="middle")
 
@@ -506,10 +517,73 @@ def wrap(text, width, size):
 
 
 def positions_in_state(bank, states, state):
-    return [label for label in bank["positions"] if states[label] == state]
+    return [label for label in bank["positions"] if states.get(label) == state]
 
 
-def render_svg(document, modes):
+def has_selectors(mode):
+    return any("role" in field for fields in mode.get("fields", {}).values() for field in fields)
+
+
+def changed_field_runs(bank, field, states, baseline):
+    positions = set(field["positions"])
+    runs = []
+    run = []
+    for position in bank["positions"]:
+        if position in positions and states[position] != baseline[position]:
+            run.append(position)
+        elif run:
+            runs.append(run)
+            run = []
+    if run:
+        runs.append(run)
+    for run in runs:
+        value = states[run[0]] if len(run) == 1 else ", ".join(f"{pos} {states[pos]}" for pos in run)
+        yield {**field, "positions": run, "value": value}
+
+
+def selector_mode(banks, mode, baseline):
+    settings = {}
+    fields = {}
+    other_changes = False
+    for bank in banks:
+        bank_id = bank["id"]
+        states = mode["settings"][bank_id]
+        entries = [field for field in mode.get("fields", {}).get(bank_id, []) if "role" in field]
+        if baseline is not None:
+            previous = baseline["settings"][bank_id]
+            selectors = {pos for field in entries for pos in field["positions"]}
+            other_changes = other_changes or any(previous[pos] != states[pos] for pos in states.keys() - selectors)
+            entries = [run for field in entries for run in changed_field_runs(bank, field, states, previous)]
+        fields[bank_id] = entries
+        settings[bank_id] = {pos: states[pos] for field in entries for pos in field["positions"]}
+
+    if baseline is None:
+        notes = [mode["selector_note"]] if "selector_note" in mode else []
+    else:
+        notes = [] if any(settings.values()) else ["The boot selector settings already match."]
+        if other_changes:
+            notes.append("Other switch positions also differ. Consult the full mode settings.")
+    return {
+        "id": mode["id"], "title": mode["title"], "settings": settings, "fields": fields,
+        "_selector_headings": settings.keys(), "_selector_notes": notes, "notes": mode.get("notes", []),
+    }
+
+
+def view_label(mode, *, selectors, baseline):
+    if baseline is not None:
+        return f"Boot selector changes from {baseline['title']}"
+    if selectors:
+        return "Boot selector settings"
+    return "Full switch settings" if has_selectors(mode) else ""
+
+
+def diagram_notes(mode, selectors):
+    if selectors:
+        return mode["_selector_notes"]
+    return [mode["selector_note"]] if "selector_note" in mode else []
+
+
+def render_svg(document, modes, *, selectors=False, baseline=None):
     banks = align_bank_headings(document["banks"])
     bounds = [diagram_bounds(banks, mode) for mode in modes]
     left = min(box[0] for box in bounds)
@@ -522,13 +596,22 @@ def render_svg(document, modes):
     board_label = f"{document['board']} {document['revision']}"
     title = " / ".join(mode["title"] for mode in modes)
     root = ET.Element("svg", {"xmlns": SVG_NS, "width": str(width), "role": "img",
+                              "data-view": "selectors" if selectors else "full",
                               "aria-labelledby": "diagram-title diagram-description"})
+    if baseline is not None:
+        root.set("data-from-mode", baseline["id"])
     ET.SubElement(root, "title", {"id": "diagram-title"}).text = f"{board_label} — {title}"
     description = [document["view"]]
     for mode in modes:
         description.append(mode["title"])
+        label = view_label(mode, selectors=selectors, baseline=baseline)
+        if label:
+            description.append(label + ".")
+        description.extend(diagram_notes(mode, selectors))
         for bank in banks:
             states = mode["settings"][bank["id"]]
+            if not states:
+                continue
             on = positions_in_state(bank, states, "ON")
             off = positions_in_state(bank, states, "OFF")
             description.append(f"{bank['id']}. ON: {', '.join(on) or 'none'}. "
@@ -544,6 +627,15 @@ def render_svg(document, modes):
         for line in wrap(heading, width - heading_x + MARGIN, 21):
             svg_text(panel, line, heading_x, y + 9, 21, "bold", text_decoration="underline")
             y += 26
+        label = view_label(mode, selectors=selectors, baseline=baseline)
+        if label:
+            for line in wrap(label, width - heading_x + MARGIN, 15):
+                svg_text(panel, line, heading_x, y + 6, 15, "bold")
+                y += 19
+        for note in diagram_notes(mode, selectors):
+            for line in wrap(note, width - heading_x + MARGIN, 14):
+                svg_text(panel, line, heading_x, y + 6, 14)
+                y += 18
         y += 5
         board = svg_element(panel, "g", transform=f"translate({number(board_x)} {number(y - top)})")
         for bank in banks:
@@ -566,22 +658,33 @@ def markdown_text(value):
     return re.sub(r"([\\`*_{}\[\]<>|])", r"\\\1", value)
 
 
-def render_markdown(document, mode):
+def render_markdown(document, mode, *, stem=None, selectors=False, baseline=None):
+    stem = stem if stem is not None else mode["id"]
     lines = [
         f"# {markdown_text(mode['title'])}",
         "",
         f"{markdown_text(document['board'])} {markdown_text(document['revision'])} · "
         f"{markdown_text(document['view'])}",
         "",
-        *[markdown_text(note) for note in mode.get("notes", [])],
-        "",
-        f"![{markdown_text(mode['title'])} switch positions]({mode['id']}.svg)",
-        "",
-        "| Bank | ON positions | OFF positions |",
-        "| --- | --- | --- |",
     ]
+    label = view_label(mode, selectors=selectors, baseline=baseline)
+    if label:
+        lines.extend((f"**{markdown_text(label)}**", ""))
+    notes = [*mode.get("notes", []), *diagram_notes(mode, selectors)]
+    for note in notes:
+        lines.extend((markdown_text(note), ""))
+    if selectors and any(mode["settings"].values()):
+        lines.extend(("Gray slots are position locators.", ""))
+    alt = f"{mode['title']} switch positions"
+    if label:
+        alt += f" · {label}"
+    lines.extend((f"![{markdown_text(alt)}]({stem}.svg)", ""))
+    if any(mode["settings"].values()):
+        lines.extend(("| Bank | ON positions | OFF positions |", "| --- | --- | --- |"))
     for bank in document["banks"]:
         states = mode["settings"][bank["id"]]
+        if not states:
+            continue
         on = ", ".join(map(markdown_text, positions_in_state(bank, states, "ON")))
         off = ", ".join(map(markdown_text, positions_in_state(bank, states, "OFF")))
         lines.append(f"| {markdown_text(bank['id'])} | {on or 'None'} | {off or 'None'} |")
@@ -589,9 +692,10 @@ def render_markdown(document, mode):
     lines.extend(("", "<details><summary>References</summary>", ""))
     for bank in document["banks"]:
         bits = bank.get("bits", {})
-        if bits:
-            pairs = [f"{markdown_text(pos)}→{markdown_text(str(bits[pos]))}"
-                     for pos in bank["positions"] if pos in bits]
+        states = mode["settings"][bank["id"]]
+        pairs = [f"{markdown_text(pos)}→{markdown_text(str(bits[pos]))}"
+                 for pos in bank["positions"] if pos in bits and pos in states]
+        if pairs:
             lines.extend((f"{markdown_text(bank['id'])} position → boot bit: " + ", ".join(pairs), ""))
     for source in document["sources"]:
         label = markdown_text(source["label"])
@@ -606,24 +710,48 @@ def main():
     parser.add_argument("manifest", type=Path, help="JSON file with board, banks and boot modes")
     parser.add_argument("--output", required=True, type=Path, help="directory for SVG and Markdown")
     parser.add_argument("--only", metavar="MODE", help="render only the selected mode ID")
-    parser.add_argument("--sheet", action="store_true", help="also write all selected modes to boot_modes.svg")
+    parser.add_argument("--sheet", action="store_true", help="also write a combined SVG for each selected view")
+    parser.add_argument("--view", choices=("full", "selectors", "both"), default="both",
+                        help="render full settings, boot selectors, or both where available (default)")
+    parser.add_argument("--from-mode", metavar="MODE",
+                        help="show selector changes from this mode (requires --only and --view selectors)")
     args = parser.parse_args()
 
     try:
         document = load_manifest(args.manifest)
         modes = [mode for mode in document["modes"] if args.only is None or mode["id"] == args.only]
         require(modes, f"unknown mode: {args.only}")
-        rendered = [
-            (mode["id"], render_svg(document, [mode]), render_markdown(document, mode))
-            for mode in modes
-        ]
-        sheet = render_svg(document, modes) if args.sheet else None
+        baseline = None
+        if args.from_mode is not None:
+            require(args.only and args.view == "selectors",
+                    "--from-mode requires --only and --view selectors")
+            baseline = next((mode for mode in document["modes"] if mode["id"] == args.from_mode), None)
+            require(baseline is not None, f"unknown baseline mode: {args.from_mode}")
+
+        views = []
+        if args.view != "selectors":
+            views.append(("", False, modes))
+        if args.view != "full":
+            focused = [selector_mode(document["banks"], mode, baseline)
+                       for mode in modes if has_selectors(mode)]
+            require(focused or args.view != "selectors",
+                    "selector view requires fields with a primary or backup role in a selected mode")
+            if focused:
+                suffix = f"_from_{baseline['id']}_selectors" if baseline is not None else "_selectors"
+                views.append((suffix, True, focused))
+
+        rendered = {}
+        for suffix, selectors, view_modes in views:
+            view_options = {"selectors": selectors, "baseline": baseline}
+            for mode in view_modes:
+                stem = mode["id"] + suffix
+                rendered[f"{stem}.svg"] = render_svg(document, [mode], **view_options)
+                rendered[f"{stem}.md"] = render_markdown(document, mode, stem=stem, **view_options)
+            if args.sheet:
+                rendered[f"boot_modes{suffix}.svg"] = render_svg(document, view_modes, **view_options)
         args.output.mkdir(parents=True, exist_ok=True)
-        for mode_id, svg, instructions in rendered:
-            (args.output / f"{mode_id}.svg").write_text(svg, encoding="utf-8")
-            (args.output / f"{mode_id}.md").write_text(instructions, encoding="utf-8")
-        if sheet is not None:
-            (args.output / "boot_modes.svg").write_text(sheet, encoding="utf-8")
+        for filename, content in rendered.items():
+            (args.output / filename).write_text(content, encoding="utf-8")
     except (ValueError, OSError) as error:
         parser.exit(2, f"error: {error}\n")
 

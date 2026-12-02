@@ -66,14 +66,15 @@
       },
       "fields": {
         "SW2": [
-          {"positions": ["1", "2"], "label": "Primary cfg", "value": "MMC1"},
-          {"positions": ["3", "4", "5"], "label": "Backup boot", "value": "Ethernet"},
+          {"positions": ["1"], "label": "Reserved", "value": "OFF"},
+          {"positions": ["2"], "label": "SD port", "value": "MMC1"},
+          {"positions": ["3", "4", "5"], "label": "Backup boot", "value": "Ethernet", "role": "backup"},
           {"positions": ["6"], "label": "Backup cfg", "value": "CPSW0"},
           {"positions": ["7", "8"], "label": "Reserved", "value": "00"}
         ],
         "SW1": [
           {"positions": ["1", "2", "3"], "label": "PLL config", "value": "25 MHz"},
-          {"positions": ["4", "5", "6", "7"], "label": "Primary boot", "value": "MMC/SD"},
+          {"positions": ["4", "5", "6", "7"], "label": "Primary boot", "value": "MMC/SD", "role": "primary"},
           {"positions": ["8"], "label": "Primary cfg", "value": "FS"}
         ]
       },
@@ -86,7 +87,20 @@
         "SW2": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "OFF", "5": "OFF", "6": "OFF", "7": "OFF", "8": "OFF"},
         "SW1": {"1": "ON", "2": "ON", "3": "OFF", "4": "ON", "5": "ON", "6": "ON", "7": "ON", "8": "ON"}
       },
-      "notes": ["Power off before setting switches."]
+      "notes": ["Power off before setting switches."],
+      "fields": {
+        "SW2": [
+          {"positions": ["1"], "label": "CPU state", "value": "ARM"},
+          {"positions": ["2"], "label": "Reserved", "value": "OFF"},
+          {"positions": ["3", "4", "5"], "label": "Backup", "value": "None", "role": "backup"},
+          {"positions": ["6", "7", "8"], "label": "Reserved", "value": "000"}
+        ],
+        "SW1": [
+          {"positions": ["1", "2", "3"], "label": "Clock strap", "value": "25 MHz"},
+          {"positions": ["4", "5", "6", "7"], "label": "Primary", "value": "No/Dev", "role": "primary"},
+          {"positions": ["8"], "label": "No/Dev", "value": "No Boot", "role": "primary"}
+        ]
+      }
     }
   ]
 }

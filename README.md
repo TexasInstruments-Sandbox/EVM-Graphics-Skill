@@ -21,7 +21,12 @@ skill=skills/evm-graphics
 python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/sk-am62-e2/boot-switches.json" --output rendered/boot-switches --sheet
 ```
 
-The [TMDS62LEVM example](examples/tmds62levm-microsd-boot.svg) uses two four-position banks and one eight-position bank. Render it with the [TMDS62LEVM manifest](skills/evm-graphics/assets/tmds62levm/boot-switches.json).
+The TMDS62LEVM example has a [full switch reference](examples/tmds62levm-microsd-boot.svg) and a [primary/backup selector view](examples/tmds62levm-microsd-selectors.svg). To add UART backup to the SDK’s microSD preset, turn ON SW2.3 and SW2.4. [Switch changes from the SDK preset](examples/tmds62levm-add-uart-backup.svg)
+
+```sh
+python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/tmds62levm/boot-switches.json" \
+  --output rendered/boot-switches --only microsd-uart
+```
 
 See the [boot-mode workflow](skills/evm-graphics/references/boot-switches.md) for sources, board views and how to define another layout.
 

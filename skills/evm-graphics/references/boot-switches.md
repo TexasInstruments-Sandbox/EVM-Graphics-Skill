@@ -22,7 +22,8 @@ Copy the [SK-AM62 Rev E2 manifest](../assets/sk-am62-e2/boot-switches.json) as a
 | Bank `refdes` | Omit for the standard horizontal heading. To reproduce the physical PCB designator, specify its location. Supply absolute view `x`, `y`, and optional clockwise `rotation`. An illustration may instead carry the designator as a local marking if that is how the chosen source labels the bank. |
 | Bank `silkscreen` | Optional PCB markings for a physical silkscreen view. Omit BMODE legends in standard instructions. Use the markings format with absolute view coordinates. |
 | Bank `bits` | Optional map from printed label to BOOTMODE bit label. This records electrical correspondence for display. |
-| Mode `fields` | Optional per-bank lists of `positions`, `label` and `value`. Group adjacent printed positions and give each group a short function and value, such as PLL and 25 MHz. The renderer draws the braces against those positions. |
+| Mode `fields` | Group contiguous printed positions by function with `positions`, `label` and `value`. Cover every switch for a full reference, including reserved positions. Set `role` to `primary` or `backup` on each segment of a device selector. Clock, port and media settings normally appear only in the full view. |
+| Mode `selector_note` | Optional short explanation shared by the reference and selector diagrams. For a selector split over banks, give the combined code in documented bit order, identify its physical switches and state when ROM uses the selected backup. |
 | `modes` | Array of `id`, `title`, `settings` and optional `notes`. Use a lowercase filename slug for the ID. Under `settings`, map each bank ID to its printed labels and explicit `"ON"` or `"OFF"` states. Use `notes` for verified configuration details and board-specific power or reset instructions. |
 
 Allow clearance for package labels from neighboring banks. To scale a measured layout into the drawing, choose one scale for bank centers and review the resulting diagram against the same landmarks in the reference. Use a 180° rotation for a bank that is physically upside down so that its markings and actuators turn together.
@@ -35,7 +36,12 @@ Run this command from the skill folder with Python 3.11 or later.
 python3 scripts/render_boot_switches.py assets/sk-am62-e2/boot-switches.json --output rendered/boot-switches
 ```
 
-Add `--sheet` for a stacked comparison (`boot_modes.svg`), or `--only microsd-ethernet-backup` for one mode. Each mode also has its own SVG and Markdown checklist. For a PNG needed by a publishing system, export the checked SVG at the target width.
+Use `--only MODE` for one preset and `--sheet` to align multiple presets in one SVG. Export the edited SVG at documentation width when a PNG is needed.
+
+- **Full reference** (`--view full`) shows every actuator setting and its documented function.
+- **Primary and backup** (`--view selectors`) keeps the same housings and printed positions and shows states only for the device selectors. With `--only TARGET --from-mode START`, it shows only selector positions that differ between the two presets. Use this comparison when giving someone a list of switches to move.
+
+The default `--view both` generates the full reference and, for presets with selector roles, a companion `*_selectors.svg` and checklist. A known source preset is required to claim that a physical switch needs to move.
 
 1. Open the exported diagram at documentation width. Align its view to the physical reference. Check bank order, printed identifiers, the `ON` marks and the first and last number in every bank. Confirm rotated packages and independent silkscreen labels read in the same direction as the source.
 2. Starting from the original settings source, compare every actuator to the numbered position in the SVG and the written checklist. An ON actuator must sit toward the physical ON mark in the selected view. Recheck revision, preset, and any backup, clock or power sequencing notes.
@@ -46,3 +52,14 @@ Add `--sheet` for a stacked comparison (`boot_modes.svg`), or `--only microsd-et
 The manifest uses the PCB view with the two blue pushbuttons above the DIP banks. In this view, SW2 is on the left and SW1 is on the right. The switch case markings follow the close-up photo. Horizontal headings identify the banks. [TI quick-start close-up](https://dev.ti.com/tirex/explore/content/tirex-product-tree/processors-devtools_1_00_02/images/am62x/am62x_sk_evm_E2_sdcard_boot_mode.jpg) · [TI Rev E2 design files, schematic sheet 26 and top assembly](https://www.ti.com/lit/zip/SPRR448)
 
 Figure 2-9 labels the BMODE 0–7 bank SW3. The Rev E2 schematic identifies that bank as SW1 and the top assembly identifies SW3 as a pushbutton. The microSD example uses the Figure 2-9 Ethernet backup setting. The No Boot example uses SW1 position 8 ON, as specified by the TRM and MCU+ SDK. The lower panel of Figure 2-9 shows that position OFF, which selects Development Boot with the other positions shown. [TI EVM guide, Figure 2-9](https://www.ti.com/lit/ug/spruj40f/spruj40f.pdf#page=15) · [TI Rev E2 design files](https://www.ti.com/lit/zip/SPRR448) · [TI TRM, Table 5-39](https://www.ti.com/lit/pdf/spruiv7#page=476) · [TI MCU+ SDK No Boot preset](https://software-dl.ti.com/mcu-plus-sdk/esd/AM62X/latest/exports/docs/api_guide_am62x/getting_started/am62x_evm_setup.html#noboot-mode)
+
+## TMDS62LEVM microSD and UART backup
+
+In full-pincount mode SW4.4–7 select the primary boot device. The backup selector crosses the boundary between SW2 and SW3. In descending bit order, SW3.1 is bit 12, SW2.4 is bit 11 and SW2.3 is bit 10. With `011`, ROM tries UART if primary boot fails. [TI AM62L EVM guide, device selection tables](https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=11) · [TI UART-backup preset](https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=14)
+
+The `microsd-no-backup` baseline uses the SDK's printed SW2/SW3/SW4 position strings and the EVM guide's pin mapping. To move from that preset (`0x0243`) to UART backup (`0x0E43`), turn ON SW2.3 and SW2.4. [TI SDK SD-card preset](https://software-dl.ti.com/zephyr-sdk/esd/AM62L/01_00_00_02/exports/ti-zephyr/am62l/getting_started/am62l/board_setup.html#sd-card-boot-mode)
+
+```sh
+python3 scripts/render_boot_switches.py assets/tmds62levm/boot-switches.json \
+  --output rendered/boot-switches --view selectors --only microsd-uart --from-mode microsd-no-backup
+```

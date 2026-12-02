@@ -8,6 +8,18 @@
       "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=14"
     },
     {
+      "label": "TI AM62L EVM guide, Tables 2-5 through 2-9 and 2-14 (full-pincount switch fields)",
+      "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=11"
+    },
+    {
+      "label": "TI Zephyr SDK, SD-Card BOOT MODE (printed SW2/SW3/SW4 position strings)",
+      "url": "https://software-dl.ti.com/zephyr-sdk/esd/AM62L/01_00_00_02/exports/ti-zephyr/am62l/getting_started/am62l/board_setup.html#sd-card-boot-mode"
+    },
+    {
+      "label": "TI AM62L TRM, ROM boot fallback and backup device selection",
+      "url": "https://www.ti.com/lit/pdf/sprujb4#page=151"
+    },
+    {
       "label": "TI AM62L EVM guide, Figure 2-10 (switch positions)",
       "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=16"
     },
@@ -74,37 +86,53 @@
         "SW3": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "OFF"},
         "SW4": {"1": "ON", "2": "ON", "3": "OFF", "4": "OFF", "5": "OFF", "6": "OFF", "7": "ON", "8": "OFF"}
       },
-      "notes": [
-        "Power off before setting switches."
-      ],
+      "notes": ["Power off before setting switches."],
       "fields": {
         "SW2": [
-          {
-            "positions": ["2"],
-            "label": "SD port",
-            "value": "MMC1"
-          }
+          {"positions": ["1"], "label": "Reserved", "value": "OFF"},
+          {"positions": ["2"], "label": "SD port", "value": "MMC1"},
+          {"positions": ["3", "4"], "label": "UART backup", "value": "11", "role": "backup"}
         ],
         "SW3": [
-          {
-            "positions": ["3", "4"],
-            "label": "Pin count",
-            "value": "Full"
-          }
+          {"positions": ["1"], "label": "Backup", "value": "0", "role": "backup"},
+          {"positions": ["2"], "label": "Reserved", "value": "OFF"},
+          {"positions": ["3", "4"], "label": "Pin count", "value": "Full"}
         ],
         "SW4": [
-          {
-            "positions": ["1", "2", "3"],
-            "label": "Clock",
-            "value": "25 MHz"
-          },
-          {
-            "positions": ["4", "5", "6", "7"],
-            "label": "Primary boot",
-            "value": "MMC/SD"
-          }
+          {"positions": ["1", "2", "3"], "label": "Clock", "value": "25 MHz"},
+          {"positions": ["4", "5", "6", "7"], "label": "Primary", "value": "MMC/SD", "role": "primary"},
+          {"positions": ["8"], "label": "SD format", "value": "Filesystem"}
         ]
-      }
+      },
+      "selector_note": "If microSD boot fails, ROM tries UART. SW3.1 OFF, SW2.4 ON and SW2.3 ON set BOOTMODE[12:10] to 011."
+    },
+    {
+      "id": "microsd-no-backup",
+      "title": "microSD Boot – No Backup",
+      "settings": {
+        "SW2": {"1": "OFF", "2": "ON", "3": "OFF", "4": "OFF"},
+        "SW3": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "OFF"},
+        "SW4": {"1": "ON", "2": "ON", "3": "OFF", "4": "OFF", "5": "OFF", "6": "OFF", "7": "ON", "8": "OFF"}
+      },
+      "notes": ["Power off before setting switches."],
+      "fields": {
+        "SW2": [
+          {"positions": ["1"], "label": "Reserved", "value": "OFF"},
+          {"positions": ["2"], "label": "SD port", "value": "MMC1"},
+          {"positions": ["3", "4"], "label": "Backup", "value": "00", "role": "backup"}
+        ],
+        "SW3": [
+          {"positions": ["1"], "label": "Backup", "value": "0", "role": "backup"},
+          {"positions": ["2"], "label": "Reserved", "value": "OFF"},
+          {"positions": ["3", "4"], "label": "Pin count", "value": "Full"}
+        ],
+        "SW4": [
+          {"positions": ["1", "2", "3"], "label": "Clock", "value": "25 MHz"},
+          {"positions": ["4", "5", "6", "7"], "label": "Primary", "value": "MMC/SD", "role": "primary"},
+          {"positions": ["8"], "label": "SD format", "value": "Filesystem"}
+        ]
+      },
+      "selector_note": "SW3.1, SW2.4 and SW2.3 are OFF. BOOTMODE[12:10] = 000 disables backup boot."
     }
   ]
 }
