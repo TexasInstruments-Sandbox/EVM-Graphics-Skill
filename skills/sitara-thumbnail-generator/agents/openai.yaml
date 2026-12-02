@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sitara Thumbnail Generator"
+  short_description: "Create consistent TI/Sitara YouTube thumbnails"
+  icon_large: "./assets/reference.png"
+  default_prompt: "Use $sitara-thumbnail-generator with my photo and title to create a TI-style YouTube thumbnail."
+policy:
+  allow_implicit_invocation: true

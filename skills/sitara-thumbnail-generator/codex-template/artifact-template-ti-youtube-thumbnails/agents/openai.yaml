@@ -1,0 +1,7 @@
+interface:
+  display_name: "TI YouTube Thumbnails"
+  short_description: "Create images with the TI YouTube Thumbnails template"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-ti-youtube-thumbnails to create an image with this template."
+policy:
+  allow_implicit_invocation: true

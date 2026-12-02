@@ -1,0 +1,119 @@
+{
+  "package": "Sitara Thumbnail Generator",
+  "version": "1.0",
+  "created_date": "2026-11-05",
+  "entrypoint": "SKILL.md",
+  "canonical_reference": "assets/reference.png",
+  "capability_needed": "An image generation or editing tool that accepts image references",
+  "inventory_excludes": [
+    "package-manifest.json"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3858,
+      "sha256": "4d347ee8bc2456ba7d76b14704d9cd2f0974f597f5c2bf1564f46a1a56d980e0"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 3909,
+      "sha256": "3703ed2e60e0b92d7f893312f63f75da43cb11e3399bbb7d568fe2e910a8ea3a"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 323,
+      "sha256": "24eff883265db239d363d07a2d24d6883c80dc5654e55a81195e2e61b7dcb5be"
+    },
+    {
+      "path": "assets/reference.png",
+      "bytes": 1414395,
+      "sha256": "de59341b9343eb19d1dd9e3941a110f2dd6260722fb2eeb4cd1d8d550934aad2",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/ti-original-reference.jpg",
+      "bytes": 136995,
+      "sha256": "7fa7da25e71e1416d8f37fbcc77d2e40b75507f0add6536de690c1409e27300f"
+    },
+    {
+      "path": "codex-template/artifact-template-ti-youtube-thumbnails/SKILL.md",
+      "bytes": 5479,
+      "sha256": "a9f7b26b412ee0e6cd9722a2a9c4beeb1a8e1a484aca615b0b95cbffb9630401"
+    },
+    {
+      "path": "codex-template/artifact-template-ti-youtube-thumbnails/agents/openai.yaml",
+      "bytes": 311,
+      "sha256": "b798450d511f83e4be9eb3505891f64940f41b496a5d17e1b299d64cd356f904"
+    },
+    {
+      "path": "codex-template/artifact-template-ti-youtube-thumbnails/artifact-template.json",
+      "bytes": 147,
+      "sha256": "668447b646d669e1613306c05362643cbcb359199439934811d06919d8679a0e"
+    },
+    {
+      "path": "codex-template/artifact-template-ti-youtube-thumbnails/assets/preview.png",
+      "bytes": 1414395,
+      "sha256": "de59341b9343eb19d1dd9e3941a110f2dd6260722fb2eeb4cd1d8d550934aad2",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "codex-template/artifact-template-ti-youtube-thumbnails/assets/reference.png",
+      "bytes": 1414395,
+      "sha256": "de59341b9343eb19d1dd9e3941a110f2dd6260722fb2eeb4cd1d8d550934aad2",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "examples/ev-charging.png",
+      "bytes": 1222868,
+      "sha256": "763426d9f20faeb4423ffdaf1981eeee23fad8e0f10be344f46819ed00f11642",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "examples/linux-audio.png",
+      "bytes": 1291476,
+      "sha256": "96805ef6e245db952e42f788acd6a22cba402744964a011780363b120d885c22",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "examples/secure-boot.png",
+      "bytes": 1282570,
+      "sha256": "b5518cdaa3e3c1984eefc3c37a9fec4ce36e699d32bf3deba3cf8c8e4a15afc0",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "examples/tda4-single-soc.png",
+      "bytes": 1226203,
+      "sha256": "6e6fbc4ef37b739b6d89f20cdffb6811ed0e8865a5e50914272dd371208219f9",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "examples/ui-toppings.png",
+      "bytes": 1165770,
+      "sha256": "ce373b136afebf3efd9d3b5aca930745dc51ccfbf9f0ac2d514b861418466d54",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "references/asset-guide.md",
+      "bytes": 2711,
+      "sha256": "6dc68bb4254c8593ccf1c25e4fb234891fb674c168f6297a109ceaaad291d604"
+    },
+    {
+      "path": "references/design-spec.md",
+      "bytes": 3717,
+      "sha256": "f00b7f55137b56b065c328adc60f64467448cff9e885f94223285c7939b81477"
+    },
+    {
+      "path": "references/prompt-template.txt",
+      "bytes": 3163,
+      "sha256": "36c1c90d4c3250c71f3a3c6bf8689b1f602c2adbfe99933fac16302b6194c05c"
+    }
+  ]
+}

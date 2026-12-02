@@ -1,0 +1,22 @@
+Create a finished TI YouTube demo thumbnail using the supplied video still and the visual style in assets/reference.png. Use examples/ only to understand successful variations in title length and pose. The reference's person, year, wording, and hardware are examples, not content for this thumbnail.
+
+SOURCE PHOTO: [Attach or identify the new video still.]
+EXACT MAIN HEADLINE / EVENT: [Enter the event or main headline exactly.]
+EXACT TOPIC / SUBTITLE: [Enter the topic exactly, preserving capitalization and product identifiers.]
+PRESENTER ORIENTATION: [Preserve source orientation; or mirror only the presenter so the existing gesture points inward.]
+ADDITIONAL SOURCE IMAGES: [Optional photographs of this same presenter or demo, with their purpose.]
+SPECIAL REQUESTS: [Optional explicit departures from the standard design.]
+
+Make a 16:9 image suitable for final export at 1280 × 720. Treat the new source photo as the photographic content and assets/reference.png as the style reference. Follow references/design-spec.md for approximate geometry. Deliver the image itself without a surrounding mockup, player controls, timestamp, watermark, or explanatory text.
+
+Keep the presenter prominent on the right. Preserve their face, expression, hair, glasses, clothing, skin texture, proportions, and pose. Use the requested orientation. If mirroring is selected, flip only the presenter, leaving the scene, headline, branding, and equipment labels correctly oriented. Keep any featured gesture natural and directed toward the demo, with the entire visible hand, fingers, wrist, and elbow inside the frame. Do not invent a gesture or borrow another person's face.
+
+Add a crisp continuous white external silhouette around the presenter, including the hair, body, and visible hand: approximately 6 px wide in the final image. No internal white lines, white fill, exaggerated glow, or rectangular cutout border.
+
+Retain recognizable equipment from this video's actual scene, positioned mainly beneath the text on the left. Crop excess ceiling and incidental distractions. Darken the left background with a charcoal-to-transparent gradient while keeping natural exposure on the person. Preserve the source's real hardware, screens, and readable labels. Do not invent technical copy, product numbers, devices, or display content. Keep unrecoverable fine detail unobtrusive.
+
+Use the reference's white TI logo at upper right, top-left DEMO label and red horizontal bar, angular thin white frame, and lower-left red vertical accent. Match the white, charcoal, and TI-red treatment faithfully.
+
+Set the main headline in large bold condensed white type at upper left. Place the topic beneath it in the same family at approximately 60% of the headline size. Use the exact supplied words. Wrap longer titles into coherent phrases rather than reducing them to tiny text. Keep all text clear of the face, hand, logo, and important equipment.
+
+Before delivery, verify exact spelling, likeness, natural hands, continuous outline, branding, clear spacing, and readability at small thumbnail size. Provide final PNG and JPEG files where supported. Do not publish or upload them.

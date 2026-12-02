@@ -1,11 +1,9 @@
 ---
 name: evm-graphics
-description: Create evaluation-board setup GIFs, LED illustrations, boot-mode switch diagrams, and static or animated terminal screenshots from supplied commands and transcripts.
+description: Create evaluation-board setup GIFs, LED illustrations, and boot-mode DIP switch diagrams and instructions. Use when an illustration must match a board revision, physical orientation, connector markings, or indicator behavior.
 ---
 
 # EVM graphics
-
-For terminal screens, use the [terminal renderer](references/terminal.md). Preserve the supplied prompts, output, spacing and line breaks. Use one pane for a session or two for paired consoles. Label simulated output as such. Add typing or a blinking cursor when requested.
 
 For boot-mode settings, follow the [boot-mode switch workflow](references/boot-switches.md). Use the guide’s switch artwork, center the switch wells within each housing, and align bold horizontal bank names above each row. Keep package markings in their board orientation. In the full view, identify the function of every switch. In the selector view, show the primary and backup selections, including any selector split across banks. When a starting preset is known, show the switch changes from that preset.
 

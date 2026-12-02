@@ -32,4 +32,4 @@ python3 scripts/render_terminal.py assets/tmds62levm/terminal-session.json \
   --animate --cursor blink --output terminal-typing.svg
 ```
 
-The animated SVG displays the completed transcript for viewers that request reduced motion. For a GIF, pass the SVG to the skill’s [scene renderer](../SKILL.md#render-a-scene-project). The SVG’s `data-duration` gives the time to reveal the transcript in seconds. Allow another second or two in the scene duration to hold the final result.
+The animated SVG displays the completed transcript for viewers that request reduced motion. To export a GIF, use the optional `evm-graphics` skill’s scene renderer. The SVG’s `data-duration` gives the time to reveal the transcript in seconds. Allow another second or two in the scene duration to hold the final result.

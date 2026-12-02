@@ -9,7 +9,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/evm-graphics/scripts/render_terminal.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/terminal-graphics/scripts/render_terminal.py"
 SVG = "{http://www.w3.org/2000/svg}"
 SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 
