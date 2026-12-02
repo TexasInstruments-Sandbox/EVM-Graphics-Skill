@@ -12,6 +12,10 @@ Create graphics for Texas Instruments Sitara board guides, software demos, and v
 
 ## Use a skill
 
+```sh
+git clone https://github.com/TexasInstruments-Sandbox/Sitara-Graphics-Skill.git
+```
+
 Copy the individual folder from `skills/` into your agent’s skills directory, or point your agent to the folder’s `SKILL.md`. Keep the scripts, assets, and references together. The hardware and terminal galleries include commands you can run yourself. The thumbnail generator uses an image editor or generator that accepts reference images.
 
 ## Animated examples
