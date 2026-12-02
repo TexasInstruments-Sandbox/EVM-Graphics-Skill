@@ -16,7 +16,6 @@ POSITION_PITCH = 40
 PACKAGE_PADDING = 32
 PACKAGE_SHADOW_MARGIN = 12
 PACKAGE_MARK_SIZE = 25
-TRACK_CENTER_Y = 5
 TRACK_WIDTH = 24
 TRAVEL_HEIGHT = 112
 TAB_HEIGHT = 34
@@ -215,7 +214,7 @@ def package_height(bank):
 
 
 def position_x(bank, index):
-    return POSITION_PITCH * (index - (len(bank["positions"]) - 1) / 2) - 10
+    return POSITION_PITCH * (index - (len(bank["positions"]) - 1) / 2)
 
 
 def number(value):
@@ -252,6 +251,20 @@ def refdes_pose(bank):
     return {"x": bank["x"], "y": top - 25, "callout": True}
 
 
+def align_bank_headings(banks):
+    # Share a baseline within each board row, including banks of different heights or rotations.
+    poses = [refdes_pose(bank) for bank in banks]
+    row_y = {}
+    for bank, pose in zip(banks, poses):
+        if pose and pose.get("callout"):
+            row = bank["y"]
+            row_y[row] = min(pose["y"], row_y.get(row, pose["y"]))
+    return [
+        {**bank, "refdes": {**pose, "y": row_y[bank["y"]]}} if pose and pose.get("callout") else bank
+        for bank, pose in zip(banks, poses)
+    ]
+
+
 def contiguous_bit_label(bank, positions):
     mapping = bank.get("bits", {})
     bits = [mapping.get(position) for position in positions]
@@ -273,15 +286,15 @@ def bit_field_layout(bank, mode):
     half_height = package_height(bank) / 2
     first = position_x(bank, 0)
     last = position_x(bank, len(positions) - 1)
-    bit_range = contiguous_bit_label(bank, positions)
-    heading = bank["id"]
-    if bit_range:
-        name = "bit" if len(positions) == 1 else "bits"
-        heading += f" · Bootmode {name} {bit_range}"
     refdes = refdes_pose(bank)
-    top_padding = 42 if refdes and refdes.get("callout") else 9
-    top = -half_height - top_padding
-    yield first - 15, last + 15, top, -1, [(heading, top - 24, 15, "bold")]
+    if not (refdes and refdes.get("callout")):
+        bit_range = contiguous_bit_label(bank, positions)
+        heading = bank["id"]
+        if bit_range:
+            name = "bit" if len(positions) == 1 else "bits"
+            heading += f" · Bootmode {name} {bit_range}"
+        top = -half_height - 9
+        yield first - 15, last + 15, top, -1, [(heading, top - 24, 15, "bold")]
 
     spans = []
     for field in entries:
@@ -441,7 +454,7 @@ def draw_bank(parent, bank, states):
     on_direction = edge_sign(bank["on_edge"])
     default_number_edge = "bottom" if bank["on_edge"] == "top" else "top"
     number_y = edge_sign(bank.get("number_edge", default_number_edge)) * 80 * scale_y
-    track_top = (TRACK_CENTER_Y - TRAVEL_HEIGHT / 2) * scale_y
+    track_top = -TRAVEL_HEIGHT * scale_y / 2
     for index, label in enumerate(bank["positions"]):
         state = states[label]
         x = position_x(bank, index)
@@ -453,7 +466,7 @@ def draw_bank(parent, bank, states):
         svg_element(position, "rect", **track, fill="url(#well-recess)", stroke="#000",
                     stroke_width=2.8)
         travel = on_direction * (1 if state == "ON" else -1)
-        tab_y = (TRACK_CENTER_Y + travel * TAB_TRAVEL - TAB_HEIGHT / 2) * scale_y
+        tab_y = (travel * TAB_TRAVEL - TAB_HEIGHT / 2) * scale_y
         svg_element(position, "rect", x=x - TRACK_WIDTH / 2, y=tab_y, width=TRACK_WIDTH,
                     height=TAB_HEIGHT * scale_y, fill="#fff", stroke="#000", stroke_width=3,
                     filter="url(#tab-shadow)")
@@ -462,7 +475,7 @@ def draw_bank(parent, bank, states):
 
     svg_element(group, "line", x1=position_x(bank, 0) - TRACK_WIDTH / 2,
                 x2=position_x(bank, len(bank["positions"]) - 1) + TRACK_WIDTH / 2,
-                y1=TRACK_CENTER_Y * scale_y, y2=TRACK_CENTER_Y * scale_y, stroke="#000", stroke_width=0.75,
+                y1=0, y2=0, stroke="#000", stroke_width=0.75,
                 stroke_dasharray="6 3")
     for mark in bank["markings"]:
         weight = "normal" if mark["text"] == "WE" else "bold"
@@ -497,7 +510,7 @@ def positions_in_state(bank, states, state):
 
 
 def render_svg(document, modes):
-    banks = document["banks"]
+    banks = align_bank_headings(document["banks"])
     bounds = [diagram_bounds(banks, mode) for mode in modes]
     left = min(box[0] for box in bounds)
     right = max(box[2] for box in bounds)

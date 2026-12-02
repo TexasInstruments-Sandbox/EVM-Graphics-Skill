@@ -21,6 +21,8 @@ skill=skills/evm-graphics
 python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/sk-am62-e2/boot-switches.json" --output rendered/boot-switches --sheet
 ```
 
+The [TMDS62LEVM example](examples/tmds62levm-microsd-boot.svg) uses two four-position banks and one eight-position bank. Render it with the [TMDS62LEVM manifest](skills/evm-graphics/assets/tmds62levm/boot-switches.json).
+
 See the [boot-mode workflow](skills/evm-graphics/references/boot-switches.md) for sources, board views and how to define another layout.
 
 ## Real TMDS62LEVM examples
