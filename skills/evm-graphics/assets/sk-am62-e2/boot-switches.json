@@ -1,0 +1,88 @@
+{
+  "board": "SK-AM62",
+  "revision": "Rev E2 (PROC114E2)",
+  "view": "Top side · two blue pushbuttons above the DIP banks",
+  "sources": [
+    {
+      "label": "TI AM62x SK Evaluation Modules User’s Guide (SPRUJ40F), Figure 2-9, page 15",
+      "url": "https://www.ti.com/lit/ug/spruj40f/spruj40f.pdf#page=15"
+    },
+    {
+      "label": "TI SK-AM62 E2 design files, PROC114E2 schematic sheet 26 and assembly top view",
+      "url": "https://www.ti.com/lit/zip/SPRR448"
+    },
+    {
+      "label": "TI AM62x SK quick-start guide, DIP bank close-up",
+      "url": "https://dev.ti.com/tirex/explore/content/tirex-product-tree/processors-devtools_1_00_02/images/am62x/am62x_sk_evm_E2_sdcard_boot_mode.jpg"
+    },
+    {
+      "label": "TI AM62x TRM (SPRUIV7D), Development and No Boot configuration, Table 5-39",
+      "url": "https://www.ti.com/lit/pdf/spruiv7#page=476"
+    },
+    {
+      "label": "TI AM62x MCU+ SDK, No Boot mode switch settings for SK-AM62 E2 and E3",
+      "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62X/latest/exports/docs/api_guide_am62x/getting_started/am62x_evm_setup.html#noboot-mode"
+    }
+  ],
+  "banks": [
+    {
+      "id": "SW2",
+      "x": 240,
+      "y": 82,
+      "rotation": 0,
+      "positions": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "on_edge": "top",
+      "markings": [
+        {"text": "ON", "x": -148, "y": -56},
+        {"text": "WE", "x": 140, "y": -56}
+      ],
+      "refdes": {"x": -17, "y": 64, "rotation": 180},
+      "silkscreen": [{"text": "BMODE 8-15", "x": 33, "y": 91, "rotation": 90}],
+      "bits": {"1": 8, "2": 9, "3": 10, "4": 11, "5": 12, "6": 13, "7": 14, "8": 15}
+    },
+    {
+      "id": "SW1",
+      "x": 666,
+      "y": 82,
+      "rotation": 0,
+      "positions": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "on_edge": "top",
+      "markings": [
+        {"text": "ON", "x": -148, "y": -56},
+        {"text": "WE", "x": 140, "y": -56}
+      ],
+      "refdes": {"x": 884, "y": 18, "rotation": 180},
+      "silkscreen": [{"text": "BMODE 0-7", "x": 463, "y": 87, "rotation": 90}],
+      "bits": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "8": 7}
+    }
+  ],
+  "modes": [
+    {
+      "id": "microsd-ethernet-backup",
+      "title": "microSD (MMC1) with Ethernet (CPSW0) backup",
+      "settings": {
+        "SW2": {"1": "OFF", "2": "ON", "3": "OFF", "4": "OFF", "5": "ON", "6": "OFF", "7": "OFF", "8": "OFF"},
+        "SW1": {"1": "ON", "2": "ON", "3": "OFF", "4": "OFF", "5": "OFF", "6": "OFF", "7": "ON", "8": "OFF"}
+      },
+      "notes": [
+        "Power off the EVM before changing the switches.",
+        "PLL reference clock 25 MHz (BOOTMODE bits 0–2).",
+        "Primary boot uses MMC/SD (bits 3–6), with MMC1 configuration on bits 7–9.",
+        "Backup boot uses Ethernet (bits 10–12), with CPSW0 selected by bit 13."
+      ]
+    },
+    {
+      "id": "no-boot",
+      "title": "No Boot",
+      "settings": {
+        "SW2": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "OFF", "5": "OFF", "6": "OFF", "7": "OFF", "8": "OFF"},
+        "SW1": {"1": "ON", "2": "ON", "3": "OFF", "4": "ON", "5": "ON", "6": "ON", "7": "ON", "8": "ON"}
+      },
+      "notes": [
+        "Power off the EVM before changing the switches.",
+        "PLL reference clock 25 MHz (BOOTMODE bits 0–2).",
+        "SW1 position 8 selects No Boot when ON. With the other positions as shown, OFF selects Development Boot."
+      ]
+    }
+  ]
+}

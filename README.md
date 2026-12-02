@@ -1,12 +1,27 @@
 # EVM Graphics Skill
 
-Create hardware setup GIFs that match a real evaluation board. The skill uses a verified overhead photograph, editable SVG motion and sampled LED states to show exactly where a cable goes and what changes when it seats.
+Create hardware setup GIFs and boot-mode DIP switch instructions that match a real evaluation board. Setup animations use a verified overhead photograph, editable SVG motion and sampled LED states.
 
 ## Use the skill
 
 Copy [the evm-graphics folder](skills/evm-graphics) into the skills directory your AI agent reads, or give it the path to [SKILL.md](skills/evm-graphics/SKILL.md). Keep the scripts and assets alongside the instructions. An agent can use the included TMDS62LEVM project as a starting point for another board.
 
 > Use the evm-graphics skill to make a USB serial setup GIF for my EVM. Match the connector designators to this revision’s schematic. Show the powered USB-C plug seating and the expected indicator lights. Deliver the editable scene, GIF and final poster.
+
+## Boot-mode DIP switch instructions
+
+The skill generates an editable SVG and a written ON/OFF checklist for each mode. A board layout can include multiple banks of different sizes, reversed printed numbering, independently rotated packages and PCB designators. Use the layout and boot settings for the exact board revision.
+
+![SK-AM62 Rev E2 microSD boot with Ethernet backup. SW2 positions 2 and 5 and SW1 positions 1, 2 and 7 are ON.](examples/sk-am62-e2-microsd-boot.svg)
+
+Run this from the repository root with Python 3.11 or later to generate the SK-AM62 Rev E2 microSD and No Boot examples.
+
+```sh
+skill=skills/evm-graphics
+python3 "$skill/scripts/render_boot_switches.py" "$skill/assets/sk-am62-e2/boot-switches.json" --output rendered/boot-switches
+```
+
+See the [boot-mode workflow](skills/evm-graphics/references/boot-switches.md) for sources, board views and how to define another layout.
 
 ## Real TMDS62LEVM examples
 

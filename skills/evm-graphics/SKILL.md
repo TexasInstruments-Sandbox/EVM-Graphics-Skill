@@ -1,11 +1,13 @@
 ---
 name: evm-graphics
-description: Create photo-based GIFs and stills for evaluation-board documentation, including connector insertion, boot switches and LED troubleshooting. Use when a hardware setup or diagnostic illustration must match a real board and its physical behavior.
+description: Create photo-based setup GIFs and stills, LED troubleshooting illustrations, and boot-mode DIP switch diagrams and instructions for evaluation boards. Use when an illustration must match a board revision, its connector or switch markings, and its physical behavior.
 ---
 
 # EVM graphics
 
-Deliver an editable scene, a single-play GIF and a labeled final-frame PNG. If the task calls for a static detail, set its duration to zero to export only the PNG.
+For boot-mode settings, follow the [boot-mode switch workflow](references/boot-switches.md). Deliver an editable SVG and per-position written instructions for each requested mode. Preserve the selected board view, the bank layout, the printed markings and the direction each actuator moves toward ON.
+
+For photo-based setup and diagnostics, deliver an editable scene, a single-play GIF and a labeled final-frame PNG. If the task calls for a static detail, set its duration to zero to export only the PNG.
 
 1. **Identify the hardware.** Record the exact board, PCB revision, orientation and intended software state. Obtain a clear overhead photograph with a known source. Cross-check connector types and designators, switch orientation and LED nets against the matching schematic, assembly drawing and user guide. Check the running software or its configuration before identifying a software-controlled heartbeat. If revisions or sources disagree, use the evidence for the photographed revision and record how you resolved the difference.
 2. **Register the drawing to the photo.** Measure socket mouths, overlay centers and switch positions in the original image’s pixel coordinates, including transparent margins. Keep a record of the source URL, dimensions, SHA-256 and measured locations. Match an annotated or powered-board reference using several fixed landmarks. A cropped or rotated photo needs its own coordinate transform.
