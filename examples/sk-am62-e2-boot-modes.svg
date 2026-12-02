@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" role="img" data-view="full" aria-labelledby="diagram-title diagram-description" height="840" viewBox="0 0 860 840">
+  <title id="diagram-title">SK-AM62 Rev E2 — microSD Boot (MMC1) – 25 MHz – Ethernet Backup / No Boot – 25 MHz</title>
+  <desc id="diagram-description">Top side · two blue pushbuttons above the DIP banks microSD Boot (MMC1) – 25 MHz – Ethernet Backup Full switch settings. SW2. ON: 2, 5. OFF: 1, 3, 4, 6, 7, 8. SW1. ON: 1, 2, 7. OFF: 3, 4, 5, 6, 8. No Boot – 25 MHz Full switch settings. SW2. ON: none. OFF: 1, 2, 3, 4, 5, 6, 7, 8. SW1. ON: 1, 2, 4, 5, 6, 7, 8. OFF: 3.</desc>
+  <defs>
+    <filter id="package-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="4" dy="4" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45" />
+    </filter>
+    <filter id="tab-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="1.4" dy="2" stdDeviation="1.4" flood-color="#000" flood-opacity="0.45" />
+    </filter>
+    <linearGradient id="well-red">
+      <stop offset="0%" stop-color="#870000" />
+      <stop offset="22%" stop-color="#da0500" />
+      <stop offset="55%" stop-color="#ea0900" />
+      <stop offset="83%" stop-color="#d40600" />
+      <stop offset="100%" stop-color="#830000" />
+    </linearGradient>
+    <linearGradient id="well-recess" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#400000" stop-opacity="0.45" />
+      <stop offset="10%" stop-color="#400000" stop-opacity="0" />
+      <stop offset="90%" stop-color="#400000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#400000" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="corner-bevel" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d5d5d5" />
+      <stop offset="50%" stop-color="#b8b8b8" />
+      <stop offset="100%" stop-color="#777" />
+    </linearGradient>
+  </defs>
+  <rect width="860" fill="#fff" height="840" />
+  <g data-mode="microsd-ethernet-backup" font-family="Arial, Helvetica, sans-serif" fill="#000">
+    <text x="36.4" y="33" font-size="21" font-weight="bold" dominant-baseline="central" text-decoration="underline">microSD Boot (MMC1) – 25 MHz – Ethernet Backup – SK-AM62 Rev E2</text>
+    <text x="36.4" y="56" font-size="15" font-weight="bold" dominant-baseline="central">Full switch settings</text>
+    <g transform="translate(-27.6 133)">
+      <g data-bank="SW2" transform="translate(240 82) rotate(0 0 0)" fill="#000">
+        <title>SW2</title>
+        <rect x="-176" y="-101" width="352" height="202" fill="#aaa" filter="url(#package-shadow)" />
+        <path d="M137.0 -101.0 H176.0 V-62.0 Z" fill="url(#corner-bevel)" />
+        <path d="M-176.0 71.0 V101.0 H-146.0 Z" fill="url(#corner-bevel)" />
+        <line x1="137" y1="-101" x2="176" y2="-62" stroke="#000" stroke-width="2.8" />
+        <line x1="-176" y1="71" x2="-146" y2="101" stroke="#000" stroke-width="2.8" />
+        <rect x="-176" y="-101" width="352" height="202" fill="none" stroke="#000" stroke-width="4" />
+        <g data-position="1" data-state="OFF">
+          <title>SW2, position 1, OFF</title>
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-152" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">1</text>
+        </g>
+        <g data-position="2" data-state="ON">
+          <title>SW2, position 2, ON</title>
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-112" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">2</text>
+        </g>
+        <g data-position="3" data-state="OFF">
+          <title>SW2, position 3, OFF</title>
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-72" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">3</text>
+        </g>
+        <g data-position="4" data-state="OFF">
+          <title>SW2, position 4, OFF</title>
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-32" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">4</text>
+        </g>
+        <g data-position="5" data-state="ON">
+          <title>SW2, position 5, ON</title>
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="8" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">5</text>
+        </g>
+        <g data-position="6" data-state="OFF">
+          <title>SW2, position 6, OFF</title>
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="48" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">6</text>
+        </g>
+        <g data-position="7" data-state="OFF">
+          <title>SW2, position 7, OFF</title>
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="88" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">7</text>
+        </g>
+        <g data-position="8" data-state="OFF">
+          <title>SW2, position 8, OFF</title>
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="128" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">8</text>
+        </g>
+        <line x1="-152" x2="152" y1="0" y2="0" stroke="#000" stroke-width="0.75" stroke-dasharray="6 3" />
+        <text x="-148" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 -148 -77)">ON</text>
+        <text x="0" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 0 -77)">16</text>
+        <text x="126" y="-77" font-size="25" font-weight="normal" dominant-baseline="central" text-anchor="middle" transform="rotate(0 126 -77)">WE</text>
+      </g>
+      <g data-bank="SW1" transform="translate(666 82) rotate(0 0 0)" fill="#000">
+        <title>SW1</title>
+        <rect x="-176" y="-101" width="352" height="202" fill="#aaa" filter="url(#package-shadow)" />
+        <path d="M137.0 -101.0 H176.0 V-62.0 Z" fill="url(#corner-bevel)" />
+        <path d="M-176.0 71.0 V101.0 H-146.0 Z" fill="url(#corner-bevel)" />
+        <line x1="137" y1="-101" x2="176" y2="-62" stroke="#000" stroke-width="2.8" />
+        <line x1="-176" y1="71" x2="-146" y2="101" stroke="#000" stroke-width="2.8" />
+        <rect x="-176" y="-101" width="352" height="202" fill="none" stroke="#000" stroke-width="4" />
+        <g data-position="1" data-state="ON">
+          <title>SW1, position 1, ON</title>
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-152" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">1</text>
+        </g>
+        <g data-position="2" data-state="ON">
+          <title>SW1, position 2, ON</title>
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-112" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">2</text>
+        </g>
+        <g data-position="3" data-state="OFF">
+          <title>SW1, position 3, OFF</title>
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-72" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">3</text>
+        </g>
+        <g data-position="4" data-state="OFF">
+          <title>SW1, position 4, OFF</title>
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-32" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">4</text>
+        </g>
+        <g data-position="5" data-state="OFF">
+          <title>SW1, position 5, OFF</title>
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="8" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">5</text>
+        </g>
+        <g data-position="6" data-state="OFF">
+          <title>SW1, position 6, OFF</title>
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="48" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">6</text>
+        </g>
+        <g data-position="7" data-state="ON">
+          <title>SW1, position 7, ON</title>
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="88" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">7</text>
+        </g>
+        <g data-position="8" data-state="OFF">
+          <title>SW1, position 8, OFF</title>
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="128" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">8</text>
+        </g>
+        <line x1="-152" x2="152" y1="0" y2="0" stroke="#000" stroke-width="0.75" stroke-dasharray="6 3" />
+        <text x="-148" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 -148 -77)">ON</text>
+        <text x="0" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 0 -77)">16</text>
+        <text x="126" y="-77" font-size="25" font-weight="normal" dominant-baseline="central" text-anchor="middle" transform="rotate(0 126 -77)">WE</text>
+      </g>
+      <text x="240" y="-44" font-size="20" font-weight="bold" dominant-baseline="central" text-anchor="middle" data-refdes="SW2" transform="rotate(0 240 -44)">SW2</text>
+      <text x="666" y="-44" font-size="20" font-weight="bold" dominant-baseline="central" text-anchor="middle" data-refdes="SW1" transform="rotate(0 666 -44)">SW1</text>
+      <g data-fields="SW2" transform="translate(240 82) rotate(0 0 0)">
+        <line x1="-140" y1="110" x2="-140" y2="124" stroke="#000" stroke-width="1.2" />
+        <polygon points="-140.0,110.0 -143.0,116.0 -137.0,116.0" fill="#000" />
+        <text x="-140" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Reserved</text>
+        <text x="-140" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[8] OFF</text>
+        <line x1="-100" y1="110" x2="-100" y2="158" stroke="#000" stroke-width="1.2" />
+        <polygon points="-100.0,110.0 -103.0,116.0 -97.0,116.0" fill="#000" />
+        <text x="-100" y="168" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">SD port</text>
+        <text x="-100" y="183" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[9] MMC1</text>
+        <polyline points="-75,110 -71,116 -24,116 -20,122 -16,116 31,116 35,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="-20" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Backup boot</text>
+        <text x="-20" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[10:12] Ethernet</text>
+        <line x1="60" y1="110" x2="60" y2="158" stroke="#000" stroke-width="1.2" />
+        <polygon points="60.0,110.0 57.0,116.0 63.0,116.0" fill="#000" />
+        <text x="60" y="168" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Backup cfg</text>
+        <text x="60" y="183" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[13] CPSW0</text>
+        <polyline points="85,110 89,116 116,116 120,122 124,116 151,116 155,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="120" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Reserved</text>
+        <text x="120" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[14:15] 00</text>
+      </g>
+      <g data-fields="SW1" transform="translate(666 82) rotate(0 0 0)">
+        <polyline points="-155,110 -151,116 -104,116 -100,122 -96,116 -49,116 -45,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="-100" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">PLL config</text>
+        <text x="-100" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[0:2] 25 MHz</text>
+        <polyline points="-35,110 -31,116 36,116 40,122 44,116 111,116 115,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="40" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Primary boot</text>
+        <text x="40" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[3:6] MMC/SD</text>
+        <line x1="140" y1="110" x2="140" y2="124" stroke="#000" stroke-width="1.2" />
+        <polygon points="140.0,110.0 137.0,116.0 143.0,116.0" fill="#000" />
+        <text x="140" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Primary cfg</text>
+        <text x="140" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[7] FS</text>
+      </g>
+    </g>
+  </g>
+  <g data-mode="no-boot" font-family="Arial, Helvetica, sans-serif" fill="#000">
+    <text x="36.4" y="440.75" font-size="21" font-weight="bold" dominant-baseline="central" text-decoration="underline">No Boot – 25 MHz – SK-AM62 Rev E2</text>
+    <text x="36.4" y="463.75" font-size="15" font-weight="bold" dominant-baseline="central">Full switch settings</text>
+    <g transform="translate(-27.6 540.75)">
+      <g data-bank="SW2" transform="translate(240 82) rotate(0 0 0)" fill="#000">
+        <title>SW2</title>
+        <rect x="-176" y="-101" width="352" height="202" fill="#aaa" filter="url(#package-shadow)" />
+        <path d="M137.0 -101.0 H176.0 V-62.0 Z" fill="url(#corner-bevel)" />
+        <path d="M-176.0 71.0 V101.0 H-146.0 Z" fill="url(#corner-bevel)" />
+        <line x1="137" y1="-101" x2="176" y2="-62" stroke="#000" stroke-width="2.8" />
+        <line x1="-176" y1="71" x2="-146" y2="101" stroke="#000" stroke-width="2.8" />
+        <rect x="-176" y="-101" width="352" height="202" fill="none" stroke="#000" stroke-width="4" />
+        <g data-position="1" data-state="OFF">
+          <title>SW2, position 1, OFF</title>
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-152" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">1</text>
+        </g>
+        <g data-position="2" data-state="OFF">
+          <title>SW2, position 2, OFF</title>
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-112" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">2</text>
+        </g>
+        <g data-position="3" data-state="OFF">
+          <title>SW2, position 3, OFF</title>
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-72" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">3</text>
+        </g>
+        <g data-position="4" data-state="OFF">
+          <title>SW2, position 4, OFF</title>
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-32" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">4</text>
+        </g>
+        <g data-position="5" data-state="OFF">
+          <title>SW2, position 5, OFF</title>
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="8" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">5</text>
+        </g>
+        <g data-position="6" data-state="OFF">
+          <title>SW2, position 6, OFF</title>
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="48" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">6</text>
+        </g>
+        <g data-position="7" data-state="OFF">
+          <title>SW2, position 7, OFF</title>
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="88" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">7</text>
+        </g>
+        <g data-position="8" data-state="OFF">
+          <title>SW2, position 8, OFF</title>
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="128" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">8</text>
+        </g>
+        <line x1="-152" x2="152" y1="0" y2="0" stroke="#000" stroke-width="0.75" stroke-dasharray="6 3" />
+        <text x="-148" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 -148 -77)">ON</text>
+        <text x="0" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 0 -77)">16</text>
+        <text x="126" y="-77" font-size="25" font-weight="normal" dominant-baseline="central" text-anchor="middle" transform="rotate(0 126 -77)">WE</text>
+      </g>
+      <g data-bank="SW1" transform="translate(666 82) rotate(0 0 0)" fill="#000">
+        <title>SW1</title>
+        <rect x="-176" y="-101" width="352" height="202" fill="#aaa" filter="url(#package-shadow)" />
+        <path d="M137.0 -101.0 H176.0 V-62.0 Z" fill="url(#corner-bevel)" />
+        <path d="M-176.0 71.0 V101.0 H-146.0 Z" fill="url(#corner-bevel)" />
+        <line x1="137" y1="-101" x2="176" y2="-62" stroke="#000" stroke-width="2.8" />
+        <line x1="-176" y1="71" x2="-146" y2="101" stroke="#000" stroke-width="2.8" />
+        <rect x="-176" y="-101" width="352" height="202" fill="none" stroke="#000" stroke-width="4" />
+        <g data-position="1" data-state="ON">
+          <title>SW1, position 1, ON</title>
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-152" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-152" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">1</text>
+        </g>
+        <g data-position="2" data-state="ON">
+          <title>SW1, position 2, ON</title>
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-112" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-112" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">2</text>
+        </g>
+        <g data-position="3" data-state="OFF">
+          <title>SW1, position 3, OFF</title>
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-72" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-72" y="7" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">3</text>
+        </g>
+        <g data-position="4" data-state="ON">
+          <title>SW1, position 4, ON</title>
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="-32" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="-32" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="-20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">4</text>
+        </g>
+        <g data-position="5" data-state="ON">
+          <title>SW1, position 5, ON</title>
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="8" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="8" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="20" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">5</text>
+        </g>
+        <g data-position="6" data-state="ON">
+          <title>SW1, position 6, ON</title>
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="48" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="48" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="60" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">6</text>
+        </g>
+        <g data-position="7" data-state="ON">
+          <title>SW1, position 7, ON</title>
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="88" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="88" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="100" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">7</text>
+        </g>
+        <g data-position="8" data-state="ON">
+          <title>SW1, position 8, ON</title>
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-red)" />
+          <rect x="128" y="-56" width="24" height="112" fill="url(#well-recess)" stroke="#000" stroke-width="2.8" />
+          <rect x="128" y="-41" width="24" height="34" fill="#fff" stroke="#000" stroke-width="3" filter="url(#tab-shadow)" />
+          <text x="140" y="80" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle">8</text>
+        </g>
+        <line x1="-152" x2="152" y1="0" y2="0" stroke="#000" stroke-width="0.75" stroke-dasharray="6 3" />
+        <text x="-148" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 -148 -77)">ON</text>
+        <text x="0" y="-77" font-size="25" font-weight="bold" dominant-baseline="central" text-anchor="middle" transform="rotate(0 0 -77)">16</text>
+        <text x="126" y="-77" font-size="25" font-weight="normal" dominant-baseline="central" text-anchor="middle" transform="rotate(0 126 -77)">WE</text>
+      </g>
+      <text x="240" y="-44" font-size="20" font-weight="bold" dominant-baseline="central" text-anchor="middle" data-refdes="SW2" transform="rotate(0 240 -44)">SW2</text>
+      <text x="666" y="-44" font-size="20" font-weight="bold" dominant-baseline="central" text-anchor="middle" data-refdes="SW1" transform="rotate(0 666 -44)">SW1</text>
+      <g data-fields="SW2" transform="translate(240 82) rotate(0 0 0)">
+        <line x1="-140" y1="110" x2="-140" y2="124" stroke="#000" stroke-width="1.2" />
+        <polygon points="-140.0,110.0 -143.0,116.0 -137.0,116.0" fill="#000" />
+        <text x="-140" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">CPU state</text>
+        <text x="-140" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[8] ARM</text>
+        <line x1="-100" y1="110" x2="-100" y2="158" stroke="#000" stroke-width="1.2" />
+        <polygon points="-100.0,110.0 -103.0,116.0 -97.0,116.0" fill="#000" />
+        <text x="-100" y="168" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Reserved</text>
+        <text x="-100" y="183" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[9] OFF</text>
+        <polyline points="-75,110 -71,116 -24,116 -20,122 -16,116 31,116 35,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="-20" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Backup</text>
+        <text x="-20" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[10:12] None</text>
+        <polyline points="45,110 49,116 96,116 100,122 104,116 151,116 155,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="100" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Reserved</text>
+        <text x="100" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[13:15] 000</text>
+      </g>
+      <g data-fields="SW1" transform="translate(666 82) rotate(0 0 0)">
+        <polyline points="-155,110 -151,116 -104,116 -100,122 -96,116 -49,116 -45,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="-100" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Clock strap</text>
+        <text x="-100" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[0:2] 25 MHz</text>
+        <polyline points="-35,110 -31,116 36,116 40,122 44,116 111,116 115,110" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+        <text x="40" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">Primary</text>
+        <text x="40" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[3:6] No/Dev</text>
+        <line x1="140" y1="110" x2="140" y2="124" stroke="#000" stroke-width="1.2" />
+        <polygon points="140.0,110.0 137.0,116.0 143.0,116.0" fill="#000" />
+        <text x="140" y="134" font-size="13" font-weight="bold" dominant-baseline="central" text-anchor="middle">No/Dev</text>
+        <text x="140" y="149" font-size="13" font-weight="normal" dominant-baseline="central" text-anchor="middle">[7] No Boot</text>
+      </g>
+    </g>
+  </g>
+</svg>
