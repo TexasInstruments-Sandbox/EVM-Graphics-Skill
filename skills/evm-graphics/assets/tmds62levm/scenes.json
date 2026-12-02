@@ -1,0 +1,15 @@
+{
+  "fps": 25,
+  "assets": {
+    "tmds62levm-top.png": "68e9df4277e3def14b4190ce174a67f6b27e5eb7ecdcd939892a2848869d91d1",
+    "tmds62levm-indicators.svg": "03b1511a093829425c5fac3cbd53d8c5cdaca8f42cb14a9f508f1ff4b578a9c8"
+  },
+  "accent_channel": "green",
+  "scenes": {
+    "connections": {"svg": "tmds62levm-connections.svg", "seconds": 11},
+    "hdmi-keyboard": {"svg": "tmds62levm-hdmi-keyboard.svg", "seconds": 15},
+    "usb-serial": {"svg": "tmds62levm-usb-serial.svg", "seconds": 14},
+    "led-check": {"svg": "tmds62levm-led-check.svg", "seconds": 12},
+    "j19-leds": {"svg": "tmds62levm-j19-leds.svg", "seconds": 0}
+  }
+}
